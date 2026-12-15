@@ -1,0 +1,1581 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hồ Sơ Điện Tử Dự Án STEAM 4.0 – Bộ 3 Sản Phẩm (THPT Ea Súp)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Be Vietnam Pro & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Be Vietnam Pro"', 'Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        eco: {
+                            900: '#133A2E',
+                            800: '#1B4D3E',
+                            700: '#2E6B56',
+                            600: '#3D846C',
+                            100: '#E5F0EC',
+                            50: '#F4F8F6',
+                            border: '#C9DFD6'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #F4F8F6;
+            color: #1E293B;
+            -webkit-tap-highlight-color: transparent;
+        }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #F4F8F6; }
+        ::-webkit-scrollbar-thumb { background: #B5D0C5; border-radius: 999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #2E6B56; }
+
+        .fade-in { animation: fadeIn 0.25s ease-out; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .spinner {
+            border: 3px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            border-top: 3px solid #ffffff;
+            width: 18px;
+            height: 18px;
+            animation: spin 0.8s linear infinite;
+        }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+        .ai-output h4 { font-weight: 700; color: #1B4D3E; margin-top: 0.75rem; margin-bottom: 0.25rem; }
+        .ai-output ul { list-style-type: disc; padding-left: 1.25rem; margin-bottom: 0.5rem; }
+        .ai-output p { margin-bottom: 0.45rem; }
+
+        /* Print Styles - Clean Administrative A4 Output */
+        @media print {
+            body { background: #ffffff !important; color: #000000 !important; font-size: 10.5pt; }
+            .no-print { display: none !important; }
+            .tab-panel { display: block !important; page-break-after: always; box-shadow: none !important; border: none !important; padding: 0 !important; margin-bottom: 18px !important; }
+            .tab-panel:last-of-type { page-break-after: auto; }
+            header { position: static !important; background: #ffffff !important; color: #000000 !important; border-bottom: 2px solid #1B4D3E; box-shadow: none !important; }
+            header * { color: #000000 !important; }
+            input, textarea, select { border: 1px solid #cbd5e1 !important; background: #ffffff !important; color: #000000 !important; }
+        }
+    </style>
+</head>
+<body class="min-h-screen pb-16 font-sans antialiased">
+
+    <!-- Toast Notification (No alert()) -->
+    <div id="toast" class="no-print fixed top-4 left-1/2 -translate-x-1/2 z-50 hidden max-w-[92vw] sm:max-w-md w-full px-4 py-3 rounded-xl shadow-xl text-white font-medium text-sm flex items-center gap-2.5 transition-all">
+        <span id="toastIcon" class="text-lg"></span>
+        <span id="toastMessage" class="flex-1"></span>
+    </div>
+
+    <!-- Custom Confirm Modal (No confirm()) -->
+    <div id="confirmModal" class="no-print fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-2xl fade-in">
+            <h3 id="modalTitle" class="text-base font-bold text-slate-900 mb-2">Xác nhận</h3>
+            <p id="modalMessage" class="text-sm text-slate-600 mb-5 leading-relaxed"></p>
+            <div class="flex gap-2.5 justify-end">
+                <button type="button" id="modalCancelBtn" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition">Hủy</button>
+                <button type="button" id="modalConfirmBtn" class="px-4 py-2 rounded-xl text-sm font-semibold text-white bg-red-600 hover:bg-red-700 transition">Đồng ý</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Top Header -->
+    <header class="bg-eco-800 text-white shadow-md sticky top-0 z-30">
+        <div class="max-w-6xl mx-auto px-3 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-white/15 border border-white/20 flex items-center justify-center text-xl shrink-0">
+                    🌿
+                </div>
+                <div>
+                    <p class="text-[11px] sm:text-xs font-semibold tracking-wider text-emerald-200 uppercase">
+                        TRƯỜNG THPT EA SÚP – TỔ TIẾNG ANH
+                    </p>
+                    <h1 class="text-sm sm:text-lg font-extrabold leading-tight">
+                        HỒ SƠ ĐIỆN TỬ STEAM 4.0 – BỘ 3 SẢN PHẨM <span class="text-emerald-300 font-semibold hidden md:inline">(ECO-CLEANSER TRIO)</span>
+                    </h1>
+                </div>
+            </div>
+            <div class="no-print flex items-center gap-2">
+                <button type="button" onclick="loadSampleData()" class="px-3 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-900 text-xs font-bold shadow-xs transition">
+                    📝 Nạp dữ liệu mẫu 3 SP
+                </button>
+                <span id="saveStatus" class="hidden sm:inline-flex text-xs bg-white/15 px-3 py-1.5 rounded-full text-emerald-100 font-medium items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400"></span> Đã tự động lưu
+                </span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-6xl mx-auto px-3 sm:px-6 mt-4 space-y-4">
+
+        <!-- Shared General Info Bar (Synced across all 4 Tabs) -->
+        <section class="bg-white rounded-2xl shadow-sm border border-eco-border p-4 sm:p-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3 pb-2 border-b border-slate-100">
+                <div>
+                    <h2 class="text-sm sm:text-base font-bold text-eco-800">Thông tin chung Bộ 3 Sản Phẩm (Đồng bộ cả 3 Phụ lục)</h2>
+                    <p class="text-xs text-slate-500">Tiếng Anh 10 Global Success – Unit 2: Humans and the Environment • Mỗi nhóm chế tạo & đối chứng đủ 3 dòng (500 ml/SP)</p>
+                </div>
+                <!-- Overall Progress Badge -->
+                <div class="no-print flex items-center gap-2 bg-eco-50 px-3 py-1.5 rounded-xl border border-eco-border">
+                    <span class="text-xs font-semibold text-eco-800">Tiến độ hồ sơ:</span>
+                    <div class="w-20 sm:w-28 h-2.5 bg-slate-200 rounded-full overflow-hidden">
+                        <div id="overallProgressBar" class="h-full bg-eco-700 transition-all duration-300" style="width: 0%"></div>
+                    </div>
+                    <span id="overallProgressText" class="text-xs font-extrabold text-eco-800">0%</span>
+                </div>
+            </div>
+
+            <!-- General Fields -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-3.5">
+                <div>
+                    <label for="gClass" class="block text-xs font-semibold text-slate-700 mb-1">Lớp <span class="text-red-500">*</span></label>
+                    <input type="text" id="gClass" placeholder="VD: 10A1" oninput="syncGeneral()"
+                        class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-eco-700/30 focus:border-eco-700">
+                </div>
+                <div>
+                    <label for="gGroup" class="block text-xs font-semibold text-slate-700 mb-1">Nhóm <span class="text-red-500">*</span></label>
+                    <select id="gGroup" onchange="syncGeneral()"
+                        class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-eco-700/30 focus:border-eco-700">
+                        <option value="Nhóm 1">Nhóm 1</option>
+                        <option value="Nhóm 2">Nhóm 2</option>
+                        <option value="Nhóm 3">Nhóm 3</option>
+                        <option value="Nhóm 4">Nhóm 4</option>
+                        <option value="Nhóm 5">Nhóm 5</option>
+                        <option value="Nhóm 6">Nhóm 6</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="gBrand" class="block text-xs font-semibold text-slate-700 mb-1">Tên Bộ thương hiệu xanh (Eco-Brand Line)</label>
+                    <input type="text" id="gBrand" placeholder="VD: Ea Sup Green Trio" oninput="syncGeneral()"
+                        class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-eco-700/30 focus:border-eco-700">
+                </div>
+                <div>
+                    <label for="gDate" class="block text-xs font-semibold text-slate-700 mb-1">Ngày lập hồ sơ</label>
+                    <input type="date" id="gDate" onchange="syncGeneral()"
+                        class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-eco-700/30 focus:border-eco-700">
+                </div>
+            </div>
+
+            <!-- Fixed Trio Overview Strip (All 3 Products Mandatory) -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                <div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center gap-2.5">
+                    <span class="text-xl">🌰</span>
+                    <div>
+                        <p class="font-bold text-xs sm:text-sm text-eco-900">SP 1: Quả bồ hòn (Soapnuts)</p>
+                        <p class="text-[11px] text-eco-700">Định mức: <strong>500 ml</strong> • pH chuẩn: <strong>5.0 – 5.5</strong></p>
+                    </div>
+                </div>
+                <div class="p-2.5 rounded-xl bg-slate-100 border border-slate-300 flex items-center gap-2.5">
+                    <span class="text-xl">🔥</span>
+                    <div>
+                        <p class="font-bold text-xs sm:text-sm text-slate-800">SP 2: Tro bếp (Wood Ash)</p>
+                        <p class="text-[11px] text-slate-600">Định mức: <strong>500 ml</strong> • pH chuẩn: <strong>8.0 – 8.5</strong></p>
+                    </div>
+                </div>
+                <div class="p-2.5 rounded-xl bg-amber-50 border border-amber-200 flex items-center gap-2.5">
+                    <span class="text-xl">🍄</span>
+                    <div>
+                        <p class="font-bold text-xs sm:text-sm text-amber-900">SP 3: Nấm Kombucha (SCOBY)</p>
+                        <p class="text-[11px] text-amber-700">Định mức: <strong>500 ml</strong> • pH chuẩn: <strong>4.0 – 4.5</strong></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4-Tab Navigation Bar -->
+        <nav class="no-print bg-white rounded-2xl shadow-sm border border-eco-border p-1.5 grid grid-cols-2 lg:grid-cols-4 gap-1.5 sticky top-[62px] z-20">
+            <button type="button" onclick="switchTab(1)" id="tabBtn-1"
+                class="tab-btn px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-between gap-2 bg-eco-800 text-white shadow-xs">
+                <span class="truncate">1. Phân công 3 SP (PL1)</span>
+                <span id="badge-tab1" class="text-[10px] px-1.5 py-0.5 rounded-full bg-white/20">0%</span>
+            </button>
+            <button type="button" onclick="switchTab(2)" id="tabBtn-2"
+                class="tab-btn px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-between gap-2 text-slate-600 hover:bg-eco-50">
+                <span class="truncate">2. Đề xuất & AI (PL2)</span>
+                <span id="badge-tab2" class="text-[10px] px-1.5 py-0.5 rounded-full bg-slate-200 text-slate-700">0%</span>
+            </button>
+            <button type="button" onclick="switchTab(3)" id="tabBtn-3"
+                class="tab-btn px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-between gap-2 text-slate-600 hover:bg-eco-50">
+                <span class="truncate">3. Nhật ký 4 mẫu & AI (PL3)</span>
+                <span id="badge-tab3" class="text-[10px] px-1.5 py-0.5 rounded-full bg-slate-200 text-slate-700">0%</span>
+            </button>
+            <button type="button" onclick="switchTab(4)" id="tabBtn-4"
+                class="tab-btn px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-between gap-2 text-slate-600 hover:bg-eco-50">
+                <span class="truncate">4. Tổng hợp & Nộp 4.0</span>
+                <span class="text-[10px] px-1.5 py-0.5 rounded-full bg-emerald-100 text-eco-800">🚀</span>
+            </button>
+        </nav>
+
+        <!-- ========================================================= -->
+        <!-- TAB 1: PHỤ LỤC 1 – PHÂN CÔNG NHIỆM VỤ 3 MŨI SẢN PHẨM      -->
+        <!-- ========================================================= -->
+        <section id="tabPanel-1" class="tab-panel fade-in bg-white rounded-2xl shadow-sm border border-eco-border p-4 sm:p-6 space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100">
+                <div>
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-eco-700">Phụ lục 1 – Hồ sơ quản lý nhóm (Bộ 3 sản phẩm)</span>
+                    <h2 class="text-base sm:text-lg font-extrabold text-eco-800">PHIẾU PHÂN CÔNG NHIỆM VỤ 3 MŨI SẢN PHẨM</h2>
+                </div>
+                <div class="no-print flex flex-wrap gap-2">
+                    <button type="button" onclick="applyTeamPreset(8)" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-eco-100 text-eco-800 hover:bg-eco-border transition">Chế độ 8 người</button>
+                    <button type="button" onclick="applyTeamPreset(6)" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-amber-100 text-amber-800 hover:bg-amber-200 transition">Chế độ 6 người (Gộp)</button>
+                    <button type="button" onclick="addTaskRow()" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-eco-800 text-white hover:bg-eco-700 transition">+ Thêm thành viên</button>
+                </div>
+            </div>
+
+            <!-- Task Table -->
+            <div class="overflow-x-auto -mx-4 sm:mx-0">
+                <table class="w-full text-left border-collapse min-w-[840px]">
+                    <thead>
+                        <tr class="bg-eco-50 text-eco-900 text-[11px] uppercase tracking-wider border-y border-eco-border">
+                            <th class="py-2.5 px-2 w-10 text-center">STT</th>
+                            <th class="py-2.5 px-2 w-40">Họ và tên HS</th>
+                            <th class="py-2.5 px-2 w-48">Vai trò (Role)</th>
+                            <th class="py-2.5 px-2">Nhiệm vụ cụ thể & Minh chứng</th>
+                            <th class="py-2.5 px-2 w-24">Thời hạn</th>
+                            <th class="py-2.5 px-2 w-32 text-center">Hoàn thành (%)</th>
+                            <th class="py-2.5 px-2 w-20 text-center">Nhận việc</th>
+                            <th class="no-print py-2.5 px-2 w-8"></th>
+                        </tr>
+                    </thead>
+                    <tbody id="tasksTableBody" class="divide-y divide-slate-100 text-xs sm:text-sm"></tbody>
+                </table>
+            </div>
+
+            <!-- 3 Mandatory Safety Commitments for All 3 Products -->
+            <div class="bg-amber-50/80 rounded-xl p-4 border border-amber-200 space-y-2.5">
+                <h3 class="font-bold text-sm text-amber-900 flex items-center gap-2">
+                    <span>🛡️</span> II. Cam kết an toàn thực nghiệm bắt buộc cho cả 3 sản phẩm
+                </h3>
+                <label class="flex items-start gap-2.5 cursor-pointer text-xs sm:text-sm text-slate-800">
+                    <input type="checkbox" id="rule1" onchange="syncRules()" class="mt-0.5 w-4 h-4 accent-eco-800 shrink-0">
+                    <span><strong>1. An toàn Tro bếp (Wood Ash):</strong> Bắt buộc đeo găng tay cao su khi ngâm, lắng và lọc nước tro; tuyệt đối không để dung dịch kiềm bắn vào mắt hoặc nếm thử.</span>
+                </label>
+                <label class="flex items-start gap-2.5 cursor-pointer text-xs sm:text-sm text-slate-800">
+                    <input type="checkbox" id="rule2" onchange="syncRules()" class="mt-0.5 w-4 h-4 accent-eco-800 shrink-0">
+                    <span><strong>2. An toàn Quả bồ hòn (Soapnuts):</strong> Đun nhỏ lửa tránh trào bọt, để dung dịch nguội hoàn toàn mới lọc qua vải màn và rót vào chai nhựa tái chế.</span>
+                </label>
+                <label class="flex items-start gap-2.5 cursor-pointer text-xs sm:text-sm text-slate-800">
+                    <input type="checkbox" id="rule3" onchange="syncRules()" class="mt-0.5 w-4 h-4 accent-eco-800 shrink-0">
+                    <span><strong>3. An toàn Nấm Kombucha (SCOBY):</strong> Khởi động ủ lên men ngay từ <strong>Tuần 1</strong>; buộc vải mùng thoáng khí trên miệng bình thủy tinh, <strong>tuyệt đối không đậy nắp kín</strong> tránh tích tụ khí CO₂ gây nổ bình.</span>
+                </label>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- TAB 2: PHỤ LỤC 2 – ĐỀ XUẤT DỰ ÁN BỘ 3 SẢN PHẨM + AI       -->
+        <!-- ========================================================= -->
+        <section id="tabPanel-2" class="tab-panel hidden fade-in bg-white rounded-2xl shadow-sm border border-eco-border p-4 sm:p-6 space-y-6">
+            <div class="pb-3 border-b border-slate-100">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-eco-700">Phụ lục 2 – Nộp duyệt cuối Tuần 1 (Bộ 3 sản phẩm)</span>
+                <h2 class="text-base sm:text-lg font-extrabold text-eco-800">PHIẾU ĐỀ XUẤT DỰ ÁN STEAM (ECO-CLEANSER TRIO PROPOSAL)</h2>
+            </div>
+
+            <!-- I. Scientific Background (3-Row Table) -->
+            <div class="space-y-3.5">
+                <div class="flex flex-wrap items-center justify-between gap-2 bg-eco-50 px-3 py-2 rounded-xl border border-eco-border">
+                    <h3 class="font-bold text-sm sm:text-base text-eco-800">I. Cơ sở khoa học của 3 dòng nguyên liệu (Science)</h3>
+                    <button type="button" onclick="fillScienceHints()" class="no-print px-3 py-1.5 rounded-lg text-xs font-bold bg-eco-800 text-white hover:bg-eco-700 transition">
+                        💡 Gợi ý nhanh cơ sở khoa học 3 SP
+                    </button>
+                </div>
+
+                <div class="overflow-x-auto -mx-4 sm:mx-0">
+                    <table class="w-full text-left border-collapse min-w-[680px]">
+                        <thead>
+                            <tr class="bg-slate-50 text-slate-600 text-[11px] uppercase border-y border-slate-200">
+                                <th class="py-2 px-2.5 w-40">Dòng sản phẩm</th>
+                                <th class="py-2 px-2 w-44">Hoạt chất làm sạch chính</th>
+                                <th class="py-2 px-2">Cơ chế tẩy dầu mỡ</th>
+                                <th class="py-2 px-2 w-32 text-center">pH mục tiêu</th>
+                            </tr>
+                        </thead>
+                        <tbody id="scienceTableBody" class="divide-y divide-slate-100 text-xs sm:text-sm"></tbody>
+                    </table>
+                </div>
+
+                <!-- English Explanation + Unit 2 Vocab Chips -->
+                <div>
+                    <label for="p2EcoReason" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1.5">
+                        Giải thích bằng Tiếng Anh: Vì sao bộ 3 sản phẩm sinh học thân thiện môi trường hơn nước rửa chén hóa học? (Unit 2):
+                    </label>
+                    <div class="no-print flex flex-wrap gap-1.5 mb-2">
+                        <span class="text-[11px] text-slate-500 self-center mr-1">Chèn nhanh từ vựng:</span>
+                        <button type="button" onclick="insertVocab('eco-friendly')" class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-50 text-eco-800 border border-eco-border hover:bg-eco-100 transition">+ eco-friendly</button>
+                        <button type="button" onclick="insertVocab('biodegradable')" class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-50 text-eco-800 border border-eco-border hover:bg-eco-100 transition">+ biodegradable</button>
+                        <button type="button" onclick="insertVocab('chemical-free')" class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-50 text-eco-800 border border-eco-border hover:bg-eco-100 transition">+ chemical-free</button>
+                        <button type="button" onclick="insertVocab('water pollution')" class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-50 text-eco-800 border border-eco-border hover:bg-eco-100 transition">+ water pollution</button>
+                        <button type="button" onclick="insertVocab('sustainable')" class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-50 text-eco-800 border border-eco-border hover:bg-eco-100 transition">+ sustainable</button>
+                        <button type="button" onclick="insertVocab('natural ingredients')" class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-50 text-eco-800 border border-eco-border hover:bg-eco-100 transition">+ natural ingredients</button>
+                    </div>
+                    <textarea id="p2EcoReason" rows="3" oninput="syncProposal()" placeholder="Our Eco-Cleanser Trio is eco-friendly because all three products are made from 100% natural ingredients..."
+                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-eco-700/30 focus:border-eco-700"></textarea>
+                </div>
+            </div>
+
+            <!-- II. Cost Estimation for 3 Products (500 ml -> 1 Liter) -->
+            <div class="space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2 bg-eco-50 px-3 py-2 rounded-xl border border-eco-border">
+                    <h3 class="font-bold text-sm sm:text-base text-eco-800">II. Dự toán chi phí 3 sản phẩm (Định mức 500 ml → Quy đổi 1 Lít – Maths)</h3>
+                    <div class="flex items-center gap-2 text-xs">
+                        <label for="p2MarketPrice" class="font-semibold text-slate-700">Giá đối chứng công nghiệp (VNĐ/L):</label>
+                        <input type="number" id="p2MarketPrice" value="36000" step="1000" oninput="syncProposal()"
+                            class="w-28 px-2.5 py-1 rounded-lg border border-slate-300 bg-white font-bold text-eco-800 text-right">
+                    </div>
+                </div>
+
+                <div class="overflow-x-auto -mx-4 sm:mx-0">
+                    <table class="w-full text-left border-collapse min-w-[700px]">
+                        <thead>
+                            <tr class="bg-slate-50 text-slate-600 text-[11px] uppercase border-y border-slate-200">
+                                <th class="py-2 px-2.5 w-40">Sản phẩm (500 ml)</th>
+                                <th class="py-2 px-2">Nguyên liệu chính sử dụng</th>
+                                <th class="py-2 px-2 w-36 text-right">Chi phí mẻ 500 ml (đ)</th>
+                                <th class="py-2 px-2 w-32 text-right">Quy đổi / 1 Lít (×2)</th>
+                                <th class="py-2 px-2 w-32 text-center">% Tiết kiệm</th>
+                            </tr>
+                        </thead>
+                        <tbody id="costTableBody" class="divide-y divide-slate-100 text-xs sm:text-sm"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- III. Making Process (3 Products x 3 Core Steps - Passive Voice) -->
+            <div class="space-y-3">
+                <h3 class="font-bold text-sm sm:text-base text-eco-800 bg-eco-50 px-3 py-2 rounded-xl border border-eco-border">
+                    III. Quy trình chế tạo 3 sản phẩm bằng Tiếng Anh (Passive Voice: S + is/are + V3/ed)
+                </h3>
+                <p class="text-xs text-slate-600 bg-blue-50/70 border border-blue-200 rounded-xl px-3 py-2">
+                    <strong>Yêu cầu ngữ pháp Unit 2:</strong> Mỗi sản phẩm viết 3 bước cốt lõi ngắn gọn bằng <strong>Câu bị động</strong>. <em>VD: 50g of dried soapnuts are soaked in 500ml of clean water for 10 hours.</em>
+                </p>
+                <div class="overflow-x-auto -mx-4 sm:mx-0">
+                    <table class="w-full text-left border-collapse min-w-[760px]">
+                        <thead>
+                            <tr class="bg-slate-50 text-slate-600 text-[11px] uppercase border-y border-slate-200">
+                                <th class="py-2 px-2.5 w-36">Sản phẩm</th>
+                                <th class="py-2 px-2">Step 1: Preparing / Soaking</th>
+                                <th class="py-2 px-2">Step 2: Extracting / Fermenting</th>
+                                <th class="py-2 px-2">Step 3: Filtering & Adjusting pH</th>
+                            </tr>
+                        </thead>
+                        <tbody id="processTableBody" class="divide-y divide-slate-100 text-xs sm:text-sm"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- IV. Green Action Plan -->
+            <div class="space-y-3">
+                <h3 class="font-bold text-sm sm:text-base text-eco-800 bg-eco-50 px-3 py-2 rounded-xl border border-eco-border">
+                    IV. Kế hoạch hành động xanh (Green Message – Using be going to & will)
+                </h3>
+                <div class="space-y-2.5">
+                    <div>
+                        <label for="p2Plan1" class="block text-xs font-semibold text-slate-700 mb-1">1. Dự định ứng dụng (be going to):</label>
+                        <input type="text" id="p2Plan1" oninput="syncProposal()" placeholder="We are going to test all three eco-friendly cleansers and introduce the best one to our families..."
+                            class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-eco-700/30">
+                    </div>
+                    <div>
+                        <label for="p2Plan2" class="block text-xs font-semibold text-slate-700 mb-1">2. Dự báo tác động môi trường (will):</label>
+                        <input type="text" id="p2Plan2" oninput="syncProposal()" placeholder="Using our Eco-Cleanser Trio will significantly reduce toxic chemicals in local water sources..."
+                            class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-eco-700/30">
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI ASSISTANT TAB 2 (GEMINI API) -->
+            <div class="no-print bg-gradient-to-br from-eco-800 to-eco-700 rounded-2xl p-4 sm:p-5 text-white shadow-md">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <h3 class="font-bold text-base flex items-center gap-2">
+                            <span>🤖</span> Trợ lý AI Chấm & Sửa Ngữ Pháp Tiếng Anh (Unit 2 – Cả 3 Quy Trình)
+                        </h3>
+                        <p class="text-xs text-emerald-100 mt-0.5">Kiểm tra Câu bị động (Passive Voice) của cả 3 sản phẩm, từ vựng Unit 2, will/be going to và chấm điểm tham khảo thang 10.</p>
+                    </div>
+                    <button type="button" id="aiEnglishBtn" onclick="callAiEnglishReview()"
+                        class="shrink-0 px-4 py-2.5 rounded-xl bg-white text-eco-800 font-bold text-xs sm:text-sm hover:bg-emerald-50 shadow-sm flex items-center justify-center gap-2 transition active:scale-95">
+                        <span id="aiEnglishSpinner" class="spinner hidden !border-eco-800/30 !border-t-eco-800"></span>
+                        <span id="aiEnglishBtnText">🤖 Nhờ Trợ lý AI chấm & sửa bài</span>
+                    </button>
+                </div>
+                <div id="aiEnglishResult" class="hidden mt-4 bg-white text-slate-800 rounded-xl p-4 text-xs sm:text-sm leading-relaxed ai-output max-h-[440px] overflow-y-auto shadow-inner"></div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- TAB 3: PHỤ LỤC 3 – NHẬT KÝ & MA TRẬN ĐỐI CHỨNG 4 MẪU + AI -->
+        <!-- ========================================================= -->
+        <section id="tabPanel-3" class="tab-panel hidden fade-in bg-white rounded-2xl shadow-sm border border-eco-border p-4 sm:p-6 space-y-6">
+            <div class="pb-3 border-b border-slate-100">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-eco-700">Phụ lục 3 – Ghi chép Tuần 2 & Tuần 3 (Đối chứng 4 mẫu)</span>
+                <h2 class="text-base sm:text-lg font-extrabold text-eco-800">NHẬT KÝ THỰC NGHIỆM & MA TRẬN KIỂM THỬ 4 MẪU (LAB LOG)</h2>
+            </div>
+
+            <!-- I. Dynamic Production Log -->
+            <div class="space-y-3">
+                <div class="flex items-center justify-between bg-eco-50 px-3 py-2 rounded-xl border border-eco-border">
+                    <h3 class="font-bold text-sm sm:text-base text-eco-800">I. Nhật ký chế tạo thực tế 3 sản phẩm</h3>
+                    <button type="button" onclick="addLogRow()" class="no-print px-2.5 py-1 rounded-lg text-xs font-bold bg-eco-800 text-white hover:bg-eco-700 transition">+ Thêm dòng nhật ký</button>
+                </div>
+
+                <div class="overflow-x-auto -mx-4 sm:mx-0">
+                    <table class="w-full text-left border-collapse min-w-[780px]">
+                        <thead>
+                            <tr class="bg-slate-50 text-slate-600 text-[11px] uppercase border-y border-slate-200">
+                                <th class="py-2 px-2 w-32">Sản phẩm</th>
+                                <th class="py-2 px-2 w-24">Ngày</th>
+                                <th class="py-2 px-2">Hoạt động thực tế</th>
+                                <th class="py-2 px-2">Quan sát hiện tượng</th>
+                                <th class="py-2 px-2">Sự cố & Khắc phục</th>
+                                <th class="py-2 px-2 w-28">Người làm</th>
+                                <th class="no-print py-2 px-2 w-8"></th>
+                            </tr>
+                        </thead>
+                        <tbody id="logTableBody" class="divide-y divide-slate-100 text-xs sm:text-sm"></tbody>
+                    </table>
+                </div>
+
+                <!-- Yield H% & pH Testing Table for All 3 Products -->
+                <h4 class="font-bold text-xs sm:text-sm text-eco-800 pt-2">Bảng Hiệu suất thu hồi H% & Kiểm định độ pH của 3 sản phẩm:</h4>
+                <div class="overflow-x-auto -mx-4 sm:mx-0">
+                    <table class="w-full text-left border-collapse min-w-[820px]">
+                        <thead>
+                            <tr class="bg-slate-50 text-slate-600 text-[11px] uppercase border-y border-slate-200">
+                                <th class="py-2 px-2.5 w-36">Sản phẩm</th>
+                                <th class="py-2 px-2 w-20 text-center">V₀ (ml)</th>
+                                <th class="py-2 px-2 w-20 text-center">V₁ (ml)</th>
+                                <th class="py-2 px-2 w-20 text-center">H%</th>
+                                <th class="py-2 px-2 w-20 text-center">pH Lần 1</th>
+                                <th class="py-2 px-2 w-20 text-center">pH Lần 2</th>
+                                <th class="py-2 px-2 w-36 text-center">Đánh giá pH</th>
+                                <th class="py-2 px-2 w-36 text-center">Ảnh giấy pH</th>
+                            </tr>
+                        </thead>
+                        <tbody id="yieldPhTableBody" class="divide-y divide-slate-100 text-xs sm:text-sm"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- II. 4-Sample Grease Cleaning Comparison Matrix -->
+            <div class="space-y-3">
+                <h3 class="font-bold text-sm sm:text-base text-eco-800 bg-eco-50 px-3 py-2 rounded-xl border border-eco-border">
+                    II. Ma trận thử nghiệm rửa dầu mỡ đối chứng 4 mẫu (Trên 4 đĩa quét 1 thìa dầu ăn giống nhau)
+                </h3>
+                <div class="overflow-x-auto -mx-4 sm:mx-0">
+                    <table class="w-full text-left border-collapse min-w-[740px]">
+                        <thead>
+                            <tr class="bg-slate-50 text-slate-600 text-[11px] uppercase border-y border-slate-200">
+                                <th class="py-2.5 px-3 w-48">Tiêu chí đánh giá</th>
+                                <th class="py-2.5 px-2 text-center bg-emerald-50/70 text-eco-900">1. Quả bồ hòn</th>
+                                <th class="py-2.5 px-2 text-center bg-slate-100/80 text-slate-800">2. Tro bếp</th>
+                                <th class="py-2.5 px-2 text-center bg-amber-50/70 text-amber-900">3. Nấm Kombucha</th>
+                                <th class="py-2.5 px-2 text-center bg-blue-50/60 text-blue-900">4. Công nghiệp (Đối chứng)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="matrixTableBody" class="divide-y divide-slate-100 text-xs sm:text-sm"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- III. Ranking & Optimal Product Conclusion -->
+            <div class="space-y-3">
+                <h3 class="font-bold text-sm sm:text-base text-eco-800 bg-eco-50 px-3 py-2 rounded-xl border border-eco-border">
+                    III. Xếp hạng & Kết luận sản phẩm tối ưu nhất (Reflection & Ranking)
+                </h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                    <div>
+                        <label for="rankCleanest" class="block text-xs font-semibold text-slate-700 mb-1">✨ Sạch dầu mỡ nhất:</label>
+                        <select id="rankCleanest" onchange="syncRanking()" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm font-semibold text-eco-800">
+                            <option value="Quả bồ hòn">Quả bồ hòn</option>
+                            <option value="Tro bếp">Tro bếp</option>
+                            <option value="Nấm Kombucha">Nấm Kombucha</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="rankCheapest" class="block text-xs font-semibold text-slate-700 mb-1">💰 Chi phí rẻ nhất:</label>
+                        <select id="rankCheapest" onchange="syncRanking()" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm font-semibold text-eco-800">
+                            <option value="Tro bếp">Tro bếp</option>
+                            <option value="Quả bồ hòn">Quả bồ hòn</option>
+                            <option value="Nấm Kombucha">Nấm Kombucha</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="rankGentlest" class="block text-xs font-semibold text-slate-700 mb-1">🤲 Dịu nhẹ da tay nhất:</label>
+                        <select id="rankGentlest" onchange="syncRanking()" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm font-semibold text-eco-800">
+                            <option value="Quả bồ hòn">Quả bồ hòn</option>
+                            <option value="Nấm Kombucha">Nấm Kombucha</option>
+                            <option value="Tro bếp">Tro bếp</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="rankRecommended" class="block text-xs font-semibold text-emerald-800 mb-1">🏆 Đề xuất dùng lâu dài:</label>
+                        <select id="rankRecommended" onchange="syncRanking()" class="w-full px-3 py-2 rounded-xl border-2 border-eco-700 bg-eco-50 text-sm font-bold text-eco-900">
+                            <option value="Quả bồ hòn">Quả bồ hòn</option>
+                            <option value="Tro bếp">Tro bếp</option>
+                            <option value="Nấm Kombucha">Nấm Kombucha</option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <label for="rankReason" class="block text-xs font-semibold text-slate-700 mb-1">Lý do chọn sản phẩm đề xuất dùng lâu dài tại gia đình:</label>
+                    <textarea id="rankReason" rows="2" oninput="syncRanking()" placeholder="VD: Quả bồ hòn cân bằng tốt nhất giữa độ sạch dầu mỡ, độ pH dịu nhẹ (5.2), mùi thơm tự nhiên và thời gian chế tạo nhanh..."
+                        class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-eco-700/30"></textarea>
+                </div>
+            </div>
+
+            <!-- AI ASSISTANT TAB 3 (GEMINI API) -->
+            <div class="no-print bg-gradient-to-br from-teal-800 to-eco-800 rounded-2xl p-4 sm:p-5 text-white shadow-md">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <h3 class="font-bold text-base flex items-center gap-2">
+                            <span>🔬</span> Trợ lý AI Phân Tích Kết Quả 3 Sản Phẩm & Xử Lý Sự Cố pH
+                        </h3>
+                        <p class="text-xs text-emerald-100 mt-0.5">Đọc toàn bộ số liệu hiệu suất H%, pH và ma trận 4 mẫu để tư vấn khắc phục sự cố và gợi ý điểm nhấn khoa học khi thuyết trình.</p>
+                    </div>
+                    <button type="button" id="aiScienceBtn" onclick="callAiScienceAdvisor()"
+                        class="shrink-0 px-4 py-2.5 rounded-xl bg-white text-teal-900 font-bold text-xs sm:text-sm hover:bg-emerald-50 shadow-sm flex items-center justify-center gap-2 transition active:scale-95">
+                        <span id="aiScienceSpinner" class="spinner hidden !border-teal-900/30 !border-t-teal-900"></span>
+                        <span id="aiScienceBtnText">🔬 Hỏi Trợ lý AI phân tích 3 SP & pH</span>
+                    </button>
+                </div>
+                <div id="aiScienceResult" class="hidden mt-4 bg-white text-slate-800 rounded-xl p-4 text-xs sm:text-sm leading-relaxed ai-output max-h-[440px] overflow-y-auto shadow-inner"></div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- TAB 4: TỔNG HỢP, PHÊ DUYỆT & NỘP BÀI 4.0                  -->
+        <!-- ========================================================= -->
+        <section id="tabPanel-4" class="tab-panel hidden fade-in bg-white rounded-2xl shadow-sm border border-eco-border p-4 sm:p-6 space-y-6">
+            <div class="pb-3 border-b border-slate-100">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-eco-700">Chuyển đổi số hồ sơ dự án – Không dùng giấy</span>
+                <h2 class="text-base sm:text-lg font-extrabold text-eco-800">TỔNG HỢP SO SÁNH 3 SẢN PHẨM, PHÊ DUYỆT & NỘP BÀI 4.0</h2>
+            </div>
+
+            <!-- Summary Comparison Table of 3 Products -->
+            <div class="overflow-x-auto -mx-4 sm:mx-0">
+                <table class="w-full text-left border-collapse min-w-[640px]">
+                    <thead>
+                        <tr class="bg-eco-800 text-white text-xs uppercase tracking-wider">
+                            <th class="py-2.5 px-3 rounded-tl-xl">Sản phẩm</th>
+                            <th class="py-2.5 px-2 text-right">Giá / 1 Lít</th>
+                            <th class="py-2.5 px-2 text-center">% Tiết kiệm</th>
+                            <th class="py-2.5 px-2 text-center">Hiệu suất H%</th>
+                            <th class="py-2.5 px-2 text-center">pH thành phẩm</th>
+                            <th class="py-2.5 px-3 rounded-tr-xl text-center">Đánh giá pH</th>
+                        </tr>
+                    </thead>
+                    <tbody id="summaryTableBody" class="divide-y divide-slate-200 text-xs sm:text-sm bg-eco-50/40"></tbody>
+                </table>
+            </div>
+
+            <!-- Teacher Electronic Approval Box -->
+            <div class="bg-slate-50 rounded-2xl p-4 sm:p-5 border border-slate-200 space-y-3.5">
+                <h3 class="font-bold text-sm sm:text-base text-eco-800 flex items-center gap-2">
+                    <span>✍️</span> Khung Phê Duyệt Điện Tử Của Giáo Viên Hướng Dẫn
+                </h3>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                    <label class="cursor-pointer">
+                        <input type="radio" name="gvStatus" value="Chờ duyệt" checked onchange="syncApproval()" class="peer sr-only">
+                        <div class="px-3 py-2.5 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-semibold text-center peer-checked:bg-slate-700 peer-checked:text-white peer-checked:border-slate-700 transition">
+                            ⏳ Chờ duyệt
+                        </div>
+                    </label>
+                    <label class="cursor-pointer">
+                        <input type="radio" name="gvStatus" value="Duyệt – Cho phép chế tạo 3 SP" onchange="syncApproval()" class="peer sr-only">
+                        <div class="px-3 py-2.5 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-semibold text-center peer-checked:bg-emerald-700 peer-checked:text-white peer-checked:border-emerald-700 transition">
+                            ✅ Duyệt (Cho phép chế tạo 3 SP)
+                        </div>
+                    </label>
+                    <label class="cursor-pointer">
+                        <input type="radio" name="gvStatus" value="Cần chỉnh sửa" onchange="syncApproval()" class="peer sr-only">
+                        <div class="px-3 py-2.5 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-semibold text-center peer-checked:bg-amber-600 peer-checked:text-white peer-checked:border-amber-600 transition">
+                            📝 Cần chỉnh sửa
+                        </div>
+                    </label>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div class="sm:col-span-3">
+                        <label for="gvComment" class="block text-xs font-semibold text-slate-700 mb-1">Nhận xét / Góp ý cụ thể của Giáo viên:</label>
+                        <textarea id="gvComment" rows="2" oninput="syncApproval()" placeholder="Nhập góp ý về công thức 3 sản phẩm, độ pH, câu bị động Tiếng Anh..."
+                            class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-eco-700/30"></textarea>
+                    </div>
+                    <div class="sm:col-span-2">
+                        <label for="gvName" class="block text-xs font-semibold text-slate-700 mb-1">Họ tên Giáo viên ký duyệt:</label>
+                        <input type="text" id="gvName" oninput="syncApproval()" placeholder="VD: Cô Phạm Thị Thu Hà"
+                            class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-eco-700/30">
+                    </div>
+                    <div>
+                        <label for="gvDate" class="block text-xs font-semibold text-slate-700 mb-1">Ngày duyệt:</label>
+                        <input type="date" id="gvDate" onchange="syncApproval()"
+                            class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-eco-700/30">
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4.0 Paperless Utilities -->
+            <div class="no-print space-y-3">
+                <h3 class="font-bold text-sm text-slate-700">Bộ công cụ Nộp bài & Lưu trữ 4.0 (Không dùng giấy):</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+                    <button type="button" onclick="copyZaloReport()"
+                        class="py-3 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs sm:text-sm shadow-sm flex items-center justify-center gap-2 transition">
+                        <span>📋</span> Sao chép báo cáo gửi Zalo / Classroom
+                    </button>
+                    <button type="button" onclick="window.print()"
+                        class="py-3 px-4 rounded-xl bg-eco-800 hover:bg-eco-700 text-white font-bold text-xs sm:text-sm shadow-sm flex items-center justify-center gap-2 transition">
+                        <span>🖨️</span> In / Lưu PDF hồ sơ
+                    </button>
+                    <button type="button" onclick="exportJsonFile()"
+                        class="py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm shadow-sm flex items-center justify-center gap-2 transition">
+                        <span>💾</span> Xuất file dữ liệu (.json)
+                    </button>
+                    <label class="cursor-pointer py-3 px-4 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-xs sm:text-sm shadow-sm flex items-center justify-center gap-2 transition">
+                        <span>📂</span> Nhập lại file (.json)
+                        <input type="file" id="importJsonInput" accept=".json" class="hidden" onchange="importJsonFile(event)">
+                    </label>
+                    <button type="button" onclick="loadSampleData()"
+                        class="py-3 px-4 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs sm:text-sm shadow-sm flex items-center justify-center gap-2 transition">
+                        <span>📝</span> Nạp dữ liệu mẫu 3 SP
+                    </button>
+                    <button type="button" onclick="confirmResetAll()"
+                        class="py-3 px-4 rounded-xl bg-red-50 hover:bg-red-100 text-red-600 border border-red-200 font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition">
+                        <span>🗑️</span> Làm mới toàn bộ phiếu
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <footer class="no-print text-center text-xs text-slate-500 pt-2">
+            Trường THPT Ea Súp – Tổ Tiếng Anh • Hồ sơ điện tử STEAM 4.0 – Bộ 3 Sản Phẩm (Tiếng Anh 10 Global Success – Unit 2)
+        </footer>
+    </main>
+
+    <script>
+        // ============================================================
+        // CONSTANTS & METADATA FOR THE 3 PRODUCTS
+        // ============================================================
+        const STORAGE_KEY = 'easup_steam_trio_40_v2';
+        const apiKey = ""; // Canvas runtime automatically injects API key for gemini-3-flash-preview
+
+        const PRODUCTS = [
+            {
+                key: 'soapnuts',
+                label: '🌰 Quả bồ hòn',
+                shortName: 'Quả bồ hòn',
+                phMin: 5.0, phMax: 5.5, phRange: '5.0 – 5.5',
+                hintActive: 'Saponin tự nhiên (10–18%)',
+                hintMech: 'Chất hoạt động bề mặt tự nhiên có đầu ưa nước & đầu kỵ nước giúp tách dầu mỡ hòa tan vào nước, tạo bọt dịu nhẹ.'
+            },
+            {
+                key: 'woodash',
+                label: '🔥 Tro bếp',
+                shortName: 'Tro bếp',
+                phMin: 8.0, phMax: 8.5, phRange: '8.0 – 8.5',
+                hintActive: 'Muối kiềm K₂CO₃',
+                hintMech: 'Ion CO₃²⁻ thủy phân tạo môi trường kiềm (OH⁻) cắt đứt và nhũ hóa dầu mỡ mạnh; cần thêm chanh hạ pH về ngưỡng an toàn.'
+            },
+            {
+                key: 'kombucha',
+                label: '🍄 Nấm Kombucha',
+                shortName: 'Nấm Kombucha',
+                phMin: 4.0, phMax: 4.5, phRange: '4.0 – 4.5',
+                hintActive: 'Axit axetic & Enzyme (SCOBY)',
+                hintMech: 'Lên men đường tạo axit hữu cơ (CH₃COOH) và enzyme giúp khử mùi tanh, kháng khuẩn nhẹ và làm sạch cặn bám.'
+            }
+        ];
+
+        const DEFAULT_TASKS_8 = [
+            { name: '', role: '1. Nhóm trưởng (Project Manager)', tasks: 'Điều phối tiến độ 3 mũi sản phẩm, tổng hợp Proposal nộp GV duyệt, trình bày Introduction.', deadline: 'Tuần 1–4', deliverable: 'Hồ sơ kế hoạch & tiến độ', progress: 0, confirmed: false },
+            { name: '', role: '2. Phụ trách SP 1: Quả bồ hòn (Soapnut Lead)', tasks: 'Ngâm, đun, lọc 500 ml nước bồ hòn; đo pH (5.0–5.5) và ghi chép nhật ký mẻ 1.', deadline: 'Tuần 1–3', deliverable: '500 ml SP Bồ hòn + ảnh pH', progress: 0, confirmed: false },
+            { name: '', role: '3. Phụ trách SP 2: Tro bếp (Wood Ash Lead)', tasks: 'Rây, ngâm lắng, lọc nhiều lớp 500 ml nước tro; hiệu chỉnh pH bằng chanh (8.0–8.5).', deadline: 'Tuần 1–3', deliverable: '500 ml SP Tro bếp + ảnh pH', progress: 0, confirmed: false },
+            { name: '', role: '4. Phụ trách SP 3: Nấm Kombucha (SCOBY Lead)', tasks: 'Pha trà đường, ủ lên men SCOBY từ Tuần 1, phối trộn vỏ cam & kiểm tra pH (4.0–4.5).', deadline: 'Tuần 1–3', deliverable: '500 ml SP Kombucha + ảnh pH', progress: 0, confirmed: false },
+            { name: '', role: '5. Tài chính & Kiểm định chung (QA & Maths)', tasks: 'Hạch toán chi phí 3 SP (quy đổi 1L), tính hiệu suất H% và tổ chức thí nghiệm rửa 4 đĩa dầu ăn.', deadline: 'Tuần 1–3', deliverable: 'Bảng giá + Ma trận 4 mẫu', progress: 0, confirmed: false },
+            { name: '', role: '6. Thiết kế & Mỹ thuật (Designer)', tasks: 'Thiết kế bộ 3 nhãn chai song ngữ (3 màu phân biệt), logo thương hiệu xanh & trang trí gian hàng.', deadline: 'Tuần 3', deliverable: 'Bộ 3 chai dán nhãn đẹp', progress: 0, confirmed: false },
+            { name: '', role: '7. Công nghệ & Media (Tech Lead)', tasks: 'Quay & dựng video quy trình 3 SP (2–3 phút, phụ đề Tiếng Anh), thiết kế Slide/Poster báo cáo.', deadline: 'Tuần 2–3', deliverable: 'Video 3 SP + Slide/Poster', progress: 0, confirmed: false },
+            { name: '', role: '8. Biên tập Ngôn ngữ & Phản biện (English & Q&A)', tasks: 'Viết 3 quy trình bằng Câu bị động, soạn kịch bản thuyết trình Unit 2 & bộ câu hỏi Q&A.', deadline: 'Tuần 1–4', deliverable: 'Kịch bản Tiếng Anh + Bộ Q&A', progress: 0, confirmed: false }
+        ];
+
+        const DEFAULT_TASKS_6 = [
+            DEFAULT_TASKS_8[0],
+            DEFAULT_TASKS_8[1],
+            DEFAULT_TASKS_8[2],
+            DEFAULT_TASKS_8[3],
+            { name: '', role: '5. Tài chính, Kiểm định & Thiết kế (QA + Arts)', tasks: 'Hạch toán 3 SP, tổ chức test 4 đĩa dầu ăn, thiết kế bộ 3 nhãn chai song ngữ 3 màu.', deadline: 'Tuần 1–3', deliverable: 'Ma trận 4 mẫu + 3 nhãn chai', progress: 0, confirmed: false },
+            { name: '', role: '6. Media, Ngôn ngữ & Phản biện (Tech + English)', tasks: 'Dựng video 3 SP, thiết kế Slide, viết 3 quy trình Câu bị động, kịch bản thuyết trình & Q&A.', deadline: 'Tuần 1–4', deliverable: 'Video + Slide + Kịch bản', progress: 0, confirmed: false }
+        ];
+
+        const MATRIX_CRITERIA = [
+            'Lượng dung dịch cần dùng (ml)',
+            'Thời gian rửa sạch (giây)',
+            'Độ sạch dầu mỡ (1–5 sao)',
+            'Lượng nước cần tráng lại',
+            'Mùi hương lưu lại trên đĩa',
+            'Cảm giác trên da tay sau rửa'
+        ];
+
+        function createEmptyState() {
+            return {
+                general: {
+                    className: '',
+                    group: 'Nhóm 1',
+                    brand: '',
+                    date: new Date().toISOString().slice(0, 10)
+                },
+                tasks: JSON.parse(JSON.stringify(DEFAULT_TASKS_8)),
+                rules: [false, false, false],
+                proposal: {
+                    science: PRODUCTS.map(p => ({ key: p.key, active: '', mech: '', targetPh: p.phRange })),
+                    ecoReason: '',
+                    marketPrice: 36000,
+                    costs: PRODUCTS.map(p => ({ key: p.key, ingredients: '', cost500: '' })),
+                    processes: PRODUCTS.map(p => ({ key: p.key, s1: '', s2: '', s3: '' })),
+                    plan1: '',
+                    plan2: ''
+                },
+                labLog: {
+                    entries: [
+                        { product: 'Quả bồ hòn', date: '', action: '', observe: '', issue: '', person: '' },
+                        { product: 'Tro bếp', date: '', action: '', observe: '', issue: '', person: '' },
+                        { product: 'Nấm Kombucha', date: '', action: '', observe: '', issue: '', person: '' }
+                    ],
+                    yieldPh: PRODUCTS.map(p => ({ key: p.key, v0: 500, v1: '', ph1: '', ph2: '', phImage: '' })),
+                    matrix: MATRIX_CRITERIA.map(c => ({ criteria: c, soapnuts: '', woodash: '', kombucha: '', commercial: '' })),
+                    ranking: {
+                        cleanest: 'Tro bếp',
+                        cheapest: 'Tro bếp',
+                        gentlest: 'Quả bồ hòn',
+                        recommended: 'Quả bồ hòn',
+                        reason: ''
+                    }
+                },
+                approval: {
+                    status: 'Chờ duyệt',
+                    comment: '',
+                    teacherName: '',
+                    date: ''
+                }
+            };
+        }
+
+        let state = createEmptyState();
+        let pendingModalAction = null;
+
+        // ============================================================
+        // INIT & PERSISTENCE
+        // ============================================================
+        document.addEventListener('DOMContentLoaded', () => {
+            loadState();
+            renderAll();
+            document.getElementById('modalCancelBtn').addEventListener('click', closeModal);
+            document.getElementById('modalConfirmBtn').addEventListener('click', () => {
+                if (typeof pendingModalAction === 'function') pendingModalAction();
+                closeModal();
+            });
+        });
+
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    state = Object.assign(createEmptyState(), parsed);
+                }
+            } catch (e) {
+                state = createEmptyState();
+            }
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            } catch (e) {
+                showToast('Bộ nhớ trình duyệt đầy (hãy dùng ảnh pH dung lượng nhỏ hơn).', 'error');
+            }
+            updateProgressAndSummary();
+        }
+
+        // ============================================================
+        // UI HELPERS
+        // ============================================================
+        function switchTab(num) {
+            for (let i = 1; i <= 4; i++) {
+                const panel = document.getElementById(`tabPanel-${i}`);
+                const btn = document.getElementById(`tabBtn-${i}`);
+                if (i === num) {
+                    panel.classList.remove('hidden');
+                    btn.className = 'tab-btn px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-between gap-2 bg-eco-800 text-white shadow-xs';
+                } else {
+                    panel.classList.add('hidden');
+                    btn.className = 'tab-btn px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-between gap-2 text-slate-600 hover:bg-eco-50';
+                }
+            }
+            if (num === 4) updateProgressAndSummary();
+        }
+
+        let toastTimer = null;
+        function showToast(msg, type = 'success') {
+            const toast = document.getElementById('toast');
+            const icon = document.getElementById('toastIcon');
+            document.getElementById('toastMessage').textContent = msg;
+            toast.classList.remove('hidden', 'bg-eco-800', 'bg-red-600', 'bg-blue-600');
+            if (type === 'error') { toast.classList.add('bg-red-600'); icon.textContent = '⚠️'; }
+            else if (type === 'info') { toast.classList.add('bg-blue-600'); icon.textContent = '📋'; }
+            else { toast.classList.add('bg-eco-800'); icon.textContent = '✅'; }
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => toast.classList.add('hidden'), 3200);
+        }
+
+        function openModal(title, message, onConfirm) {
+            document.getElementById('modalTitle').textContent = title;
+            document.getElementById('modalMessage').textContent = message;
+            pendingModalAction = onConfirm;
+            document.getElementById('confirmModal').classList.remove('hidden');
+        }
+        function closeModal() {
+            document.getElementById('confirmModal').classList.add('hidden');
+            pendingModalAction = null;
+        }
+
+        function syncGeneral() {
+            state.general.className = document.getElementById('gClass').value.trim();
+            state.general.group = document.getElementById('gGroup').value;
+            state.general.brand = document.getElementById('gBrand').value.trim();
+            state.general.date = document.getElementById('gDate').value;
+            saveState();
+        }
+
+        // ============================================================
+        // TAB 1: TASKS
+        // ============================================================
+        function applyTeamPreset(count) {
+            openModal(`Chuyển chế độ Nhóm ${count} người`, `Bảng phân công sẽ chuyển sang mẫu ${count} vai trò cho Bộ 3 sản phẩm. Tiếp tục?`, () => {
+                state.tasks = JSON.parse(JSON.stringify(count === 6 ? DEFAULT_TASKS_6 : DEFAULT_TASKS_8));
+                renderTasks();
+                saveState();
+                showToast(`Đã áp dụng mẫu nhóm ${count} người!`);
+            });
+        }
+
+        function addTaskRow() {
+            state.tasks.push({ name: '', role: 'Thành viên hỗ trợ', tasks: '', deadline: 'Tuần 1–4', deliverable: '', progress: 0, confirmed: false });
+            renderTasks();
+            saveState();
+        }
+
+        function removeTaskRow(idx) {
+            state.tasks.splice(idx, 1);
+            renderTasks();
+            saveState();
+        }
+
+        function updateTaskField(idx, field, val) {
+            state.tasks[idx][field] = val;
+            if (field === 'progress') {
+                const el = document.getElementById(`prog-val-${idx}`);
+                if (el) el.textContent = `${val}%`;
+            }
+            saveState();
+        }
+
+        function syncRules() {
+            state.rules = [
+                document.getElementById('rule1').checked,
+                document.getElementById('rule2').checked,
+                document.getElementById('rule3').checked
+            ];
+            saveState();
+        }
+
+        function renderTasks() {
+            const tbody = document.getElementById('tasksTableBody');
+            tbody.innerHTML = state.tasks.map((t, i) => `
+                <tr class="hover:bg-eco-50/50 transition align-top">
+                    <td class="py-2.5 px-2 text-center font-bold text-slate-500">${i + 1}</td>
+                    <td class="py-2 px-2">
+                        <input type="text" value="${escapeAttr(t.name)}" placeholder="Nhập họ tên..." oninput="updateTaskField(${i}, 'name', this.value)"
+                            class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs sm:text-sm font-semibold focus:outline-none focus:border-eco-700">
+                    </td>
+                    <td class="py-2 px-2">
+                        <input type="text" value="${escapeAttr(t.role)}" oninput="updateTaskField(${i}, 'role', this.value)"
+                            class="w-full px-2 py-1.5 rounded-lg border border-slate-200 bg-slate-50 text-xs font-bold text-eco-800">
+                    </td>
+                    <td class="py-2 px-2 space-y-1">
+                        <textarea rows="2" oninput="updateTaskField(${i}, 'tasks', this.value)"
+                            class="w-full px-2 py-1 rounded-lg border border-slate-200 text-xs">${escapeHtml(t.tasks)}</textarea>
+                        <input type="text" value="${escapeAttr(t.deliverable)}" placeholder="Minh chứng..." oninput="updateTaskField(${i}, 'deliverable', this.value)"
+                            class="w-full px-2 py-1 rounded-lg border border-dashed border-eco-border bg-eco-50/50 text-[11px] text-eco-900">
+                    </td>
+                    <td class="py-2 px-2">
+                        <input type="text" value="${escapeAttr(t.deadline)}" oninput="updateTaskField(${i}, 'deadline', this.value)"
+                            class="w-full px-2 py-1.5 rounded-lg border border-slate-200 text-xs text-center">
+                    </td>
+                    <td class="py-2 px-2 text-center">
+                        <input type="range" min="0" max="100" step="10" value="${t.progress}" oninput="updateTaskField(${i}, 'progress', Number(this.value))"
+                            class="w-full accent-eco-800 cursor-pointer">
+                        <span id="prog-val-${i}" class="text-xs font-bold text-eco-800">${t.progress}%</span>
+                    </td>
+                    <td class="py-2.5 px-2 text-center">
+                        <label class="inline-flex flex-col items-center gap-1 cursor-pointer">
+                            <input type="checkbox" ${t.confirmed ? 'checked' : ''} onchange="updateTaskField(${i}, 'confirmed', this.checked)" class="w-4 h-4 accent-eco-800">
+                            <span class="text-[10px] font-medium ${t.confirmed ? 'text-emerald-700' : 'text-slate-400'}">${t.confirmed ? 'Đã nhận' : 'Chưa'}</span>
+                        </label>
+                    </td>
+                    <td class="no-print py-2 px-1 text-center">
+                        <button type="button" onclick="removeTaskRow(${i})" class="p-1 text-red-400 hover:text-red-600">✕</button>
+                    </td>
+                </tr>
+            `).join('');
+            [1, 2, 3].forEach(n => { document.getElementById(`rule${n}`).checked = !!state.rules[n - 1]; });
+        }
+
+        // ============================================================
+        // TAB 2: PROPOSAL (3 PRODUCTS)
+        // ============================================================
+        function fillScienceHints() {
+            state.proposal.science.forEach((s, i) => {
+                s.active = PRODUCTS[i].hintActive;
+                s.mech = PRODUCTS[i].hintMech;
+                s.targetPh = PRODUCTS[i].phRange;
+            });
+            renderScienceTable();
+            saveState();
+            showToast('Đã điền gợi ý cơ sở khoa học cho cả 3 sản phẩm!');
+        }
+
+        function updateScienceField(idx, field, val) {
+            state.proposal.science[idx][field] = val;
+            saveState();
+        }
+
+        function renderScienceTable() {
+            const tbody = document.getElementById('scienceTableBody');
+            tbody.innerHTML = state.proposal.science.map((s, i) => `
+                <tr class="hover:bg-slate-50 align-top">
+                    <td class="py-2 px-2.5 font-bold text-eco-900">${PRODUCTS[i].label}</td>
+                    <td class="py-1.5 px-2"><input type="text" value="${escapeAttr(s.active)}" placeholder="VD: ${PRODUCTS[i].hintActive}" oninput="updateScienceField(${i}, 'active', this.value)" class="w-full px-2 py-1.5 rounded-lg border border-slate-200 text-xs sm:text-sm font-medium"></td>
+                    <td class="py-1.5 px-2"><textarea rows="2" placeholder="Cơ chế làm sạch dầu mỡ..." oninput="updateScienceField(${i}, 'mech', this.value)" class="w-full px-2 py-1 rounded-lg border border-slate-200 text-xs">${escapeHtml(s.mech)}</textarea></td>
+                    <td class="py-1.5 px-2"><input type="text" value="${escapeAttr(s.targetPh)}" oninput="updateScienceField(${i}, 'targetPh', this.value)" class="w-full px-2 py-1.5 rounded-lg border border-eco-border bg-eco-50 text-xs sm:text-sm font-bold text-eco-800 text-center"></td>
+                </tr>
+            `).join('');
+        }
+
+        function insertVocab(word) {
+            const el = document.getElementById('p2EcoReason');
+            el.value = el.value ? `${el.value} ${word}` : word;
+            el.focus();
+            syncProposal();
+        }
+
+        function updateCostField(idx, field, val) {
+            state.proposal.costs[idx][field] = val;
+            updateCostDisplays();
+            saveState();
+        }
+
+        function getCostMetrics(idx) {
+            const c500 = parseFloat(state.proposal.costs[idx].cost500) || 0;
+            const c1000 = c500 * 2;
+            const market = parseFloat(state.proposal.marketPrice) || 36000;
+            const savings = market > 0 ? Math.max(0, ((market - c1000) / market) * 100) : 0;
+            return { c500, c1000, savings };
+        }
+
+        function updateCostDisplays() {
+            PRODUCTS.forEach((p, i) => {
+                const { c1000, savings } = getCostMetrics(i);
+                const el1L = document.getElementById(`cost1L-${i}`);
+                const elSav = document.getElementById(`costSav-${i}`);
+                if (el1L) el1L.textContent = `${c1000.toLocaleString('vi-VN')} đ`;
+                if (elSav) elSav.textContent = `${savings.toFixed(1)}%`;
+            });
+        }
+
+        function renderCostTable() {
+            const tbody = document.getElementById('costTableBody');
+            tbody.innerHTML = state.proposal.costs.map((c, i) => {
+                const { c1000, savings } = getCostMetrics(i);
+                return `
+                <tr class="hover:bg-slate-50">
+                    <td class="py-2 px-2.5 font-bold text-eco-900">${PRODUCTS[i].label}</td>
+                    <td class="py-1.5 px-2"><input type="text" value="${escapeAttr(c.ingredients)}" placeholder="VD: 50g bồ hòn, vỏ cam, muối..." oninput="updateCostField(${i}, 'ingredients', this.value)" class="w-full px-2 py-1.5 rounded-lg border border-slate-200 text-xs sm:text-sm"></td>
+                    <td class="py-1.5 px-2"><input type="number" min="0" step="500" value="${escapeAttr(c.cost500)}" placeholder="VD: 6000" oninput="updateCostField(${i}, 'cost500', this.value)" class="w-full px-2 py-1.5 rounded-lg border border-slate-300 text-xs sm:text-sm font-bold text-right text-eco-800"></td>
+                    <td class="py-2 px-2 text-right font-extrabold text-slate-800" id="cost1L-${i}">${c1000.toLocaleString('vi-VN')} đ</td>
+                    <td class="py-2 px-2 text-center"><span id="costSav-${i}" class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">${savings.toFixed(1)}%</span></td>
+                </tr>`;
+            }).join('');
+        }
+
+        function updateProcessField(idx, field, val) {
+            state.proposal.processes[idx][field] = val;
+            saveState();
+        }
+
+        function renderProcessTable() {
+            const tbody = document.getElementById('processTableBody');
+            tbody.innerHTML = state.proposal.processes.map((pr, i) => `
+                <tr class="hover:bg-slate-50 align-top">
+                    <td class="py-2 px-2.5 font-bold text-eco-900">${PRODUCTS[i].label}</td>
+                    <td class="py-1.5 px-2"><textarea rows="2" placeholder="First, ... is/are + V3/ed" oninput="updateProcessField(${i}, 's1', this.value)" class="w-full px-2 py-1 rounded-lg border border-slate-200 text-xs">${escapeHtml(pr.s1)}</textarea></td>
+                    <td class="py-1.5 px-2"><textarea rows="2" placeholder="Next, ... is/are + V3/ed" oninput="updateProcessField(${i}, 's2', this.value)" class="w-full px-2 py-1 rounded-lg border border-slate-200 text-xs">${escapeHtml(pr.s2)}</textarea></td>
+                    <td class="py-1.5 px-2"><textarea rows="2" placeholder="Finally, ... is/are + V3/ed" oninput="updateProcessField(${i}, 's3', this.value)" class="w-full px-2 py-1 rounded-lg border border-slate-200 text-xs">${escapeHtml(pr.s3)}</textarea></td>
+                </tr>
+            `).join('');
+        }
+
+        function syncProposal() {
+            state.proposal.ecoReason = document.getElementById('p2EcoReason').value;
+            state.proposal.marketPrice = parseFloat(document.getElementById('p2MarketPrice').value) || 36000;
+            state.proposal.plan1 = document.getElementById('p2Plan1').value;
+            state.proposal.plan2 = document.getElementById('p2Plan2').value;
+            updateCostDisplays();
+            saveState();
+        }
+
+        // ============================================================
+        // TAB 3: LAB LOG, YIELD & pH, 4-SAMPLE MATRIX
+        // ============================================================
+        function addLogRow() {
+            state.labLog.entries.push({ product: 'Quả bồ hòn', date: '', action: '', observe: '', issue: '', person: '' });
+            renderLogTable();
+            saveState();
+        }
+
+        function removeLogRow(idx) {
+            state.labLog.entries.splice(idx, 1);
+            renderLogTable();
+            saveState();
+        }
+
+        function updateLogField(idx, field, val) {
+            state.labLog.entries[idx][field] = val;
+            saveState();
+        }
+
+        function renderLogTable() {
+            const tbody = document.getElementById('logTableBody');
+            tbody.innerHTML = state.labLog.entries.map((r, i) => `
+                <tr class="hover:bg-slate-50 align-top">
+                    <td class="py-1.5 px-2">
+                        <select onchange="updateLogField(${i}, 'product', this.value)" class="w-full px-2 py-1.5 rounded-lg border border-slate-200 bg-white text-xs font-semibold text-eco-800">
+                            <option value="Quả bồ hòn" ${r.product === 'Quả bồ hòn' ? 'selected' : ''}>🌰 Quả bồ hòn</option>
+                            <option value="Tro bếp" ${r.product === 'Tro bếp' ? 'selected' : ''}>🔥 Tro bếp</option>
+                            <option value="Nấm Kombucha" ${r.product === 'Nấm Kombucha' ? 'selected' : ''}>🍄 Nấm Kombucha</option>
+                        </select>
+                    </td>
+                    <td class="py-1.5 px-2"><input type="text" value="${escapeAttr(r.date)}" placeholder="Ngày..." oninput="updateLogField(${i}, 'date', this.value)" class="w-full px-2 py-1.5 rounded-lg border border-slate-200 text-xs"></td>
+                    <td class="py-1.5 px-2"><textarea rows="2" placeholder="Hoạt động..." oninput="updateLogField(${i}, 'action', this.value)" class="w-full px-2 py-1 rounded-lg border border-slate-200 text-xs">${escapeHtml(r.action)}</textarea></td>
+                    <td class="py-1.5 px-2"><textarea rows="2" placeholder="Màu, mùi, bọt..." oninput="updateLogField(${i}, 'observe', this.value)" class="w-full px-2 py-1 rounded-lg border border-slate-200 text-xs">${escapeHtml(r.observe)}</textarea></td>
+                    <td class="py-1.5 px-2"><textarea rows="2" placeholder="Sự cố & xử lý..." oninput="updateLogField(${i}, 'issue', this.value)" class="w-full px-2 py-1 rounded-lg border border-slate-200 text-xs">${escapeHtml(r.issue)}</textarea></td>
+                    <td class="py-1.5 px-2"><input type="text" value="${escapeAttr(r.person)}" placeholder="Tên HS" oninput="updateLogField(${i}, 'person', this.value)" class="w-full px-2 py-1.5 rounded-lg border border-slate-200 text-xs"></td>
+                    <td class="no-print py-1.5 px-1 text-center"><button type="button" onclick="removeLogRow(${i})" class="text-red-400 hover:text-red-600">✕</button></td>
+                </tr>
+            `).join('');
+        }
+
+        function getPhBadgeInfo(prodIdx, phStr) {
+            const meta = PRODUCTS[prodIdx];
+            const val = parseFloat(phStr);
+            if (phStr === '' || isNaN(val)) return { text: 'Chưa đo', cls: 'bg-slate-100 text-slate-500' };
+            if (val >= meta.phMin && val <= meta.phMax) return { text: `✅ An toàn (${meta.phRange})`, cls: 'bg-emerald-100 text-emerald-800 font-bold' };
+            if (val > meta.phMax) return { text: `⚠️ Quá kiềm (> ${meta.phMax})`, cls: 'bg-amber-100 text-amber-800 font-bold' };
+            return { text: `⚠️ Quá axit (< ${meta.phMin})`, cls: 'bg-red-100 text-red-700 font-bold' };
+        }
+
+        function updateYieldPh(idx, field, val) {
+            state.labLog.yieldPh[idx][field] = val;
+            const y = state.labLog.yieldPh[idx];
+            const v0 = parseFloat(y.v0) || 0;
+            const v1 = parseFloat(y.v1) || 0;
+            const hPct = v0 > 0 ? ((v1 / v0) * 100).toFixed(1) : '0.0';
+            const hEl = document.getElementById(`yieldH-${idx}`);
+            if (hEl) hEl.textContent = `${hPct}%`;
+
+            const badge = getPhBadgeInfo(idx, y.ph2);
+            const bEl = document.getElementById(`phBadge-${idx}`);
+            if (bEl) {
+                bEl.textContent = badge.text;
+                bEl.className = `inline-block px-2 py-1 rounded-full text-[11px] ${badge.cls}`;
+            }
+            saveState();
+        }
+
+        function handlePhImageUpload(idx, e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                state.labLog.yieldPh[idx].phImage = ev.target.result;
+                renderYieldPhTable();
+                saveState();
+                showToast(`Đã tải ảnh giấy pH cho ${PRODUCTS[idx].shortName}!`);
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function removePhImage(idx) {
+            state.labLog.yieldPh[idx].phImage = '';
+            renderYieldPhTable();
+            saveState();
+        }
+
+        function renderYieldPhTable() {
+            const tbody = document.getElementById('yieldPhTableBody');
+            tbody.innerHTML = state.labLog.yieldPh.map((y, i) => {
+                const v0 = parseFloat(y.v0) || 0;
+                const v1 = parseFloat(y.v1) || 0;
+                const hPct = v0 > 0 ? ((v1 / v0) * 100).toFixed(1) : '0.0';
+                const badge = getPhBadgeInfo(i, y.ph2);
+                return `
+                <tr class="hover:bg-slate-50 align-middle">
+                    <td class="py-2 px-2.5 font-bold text-eco-900">${PRODUCTS[i].label}</td>
+                    <td class="py-1.5 px-1.5"><input type="number" value="${escapeAttr(y.v0)}" oninput="updateYieldPh(${i}, 'v0', this.value)" class="w-full px-2 py-1 rounded-lg border border-slate-200 text-xs text-center font-semibold"></td>
+                    <td class="py-1.5 px-1.5"><input type="number" value="${escapeAttr(y.v1)}" placeholder="ml" oninput="updateYieldPh(${i}, 'v1', this.value)" class="w-full px-2 py-1 rounded-lg border border-slate-300 text-xs text-center font-bold text-eco-800"></td>
+                    <td class="py-1.5 px-1.5 text-center font-extrabold text-blue-700" id="yieldH-${i}">${hPct}%</td>
+                    <td class="py-1.5 px-1.5"><input type="number" step="0.1" min="0" max="14" value="${escapeAttr(y.ph1)}" placeholder="pH1" oninput="updateYieldPh(${i}, 'ph1', this.value)" class="w-full px-2 py-1 rounded-lg border border-slate-200 text-xs text-center"></td>
+                    <td class="py-1.5 px-1.5"><input type="number" step="0.1" min="0" max="14" value="${escapeAttr(y.ph2)}" placeholder="pH2" oninput="updateYieldPh(${i}, 'ph2', this.value)" class="w-full px-2 py-1 rounded-lg border border-slate-300 text-xs text-center font-bold text-eco-800"></td>
+                    <td class="py-1.5 px-1.5 text-center"><span id="phBadge-${i}" class="inline-block px-2 py-1 rounded-full text-[11px] ${badge.cls}">${badge.text}</span></td>
+                    <td class="py-1.5 px-2 text-center">
+                        ${y.phImage ? `
+                            <div class="flex flex-col items-center gap-1">
+                                <img src="${y.phImage}" alt="pH ${PRODUCTS[i].shortName}" class="h-12 w-20 object-cover rounded-lg border border-slate-200">
+                                <button type="button" onclick="removePhImage(${i})" class="no-print text-[10px] text-red-600 hover:underline">Xóa ảnh</button>
+                            </div>
+                        ` : `
+                            <label class="no-print cursor-pointer inline-block px-2.5 py-1 rounded-lg bg-eco-100 text-eco-800 text-[11px] font-bold hover:bg-eco-border transition">
+                                📸 Tải ảnh
+                                <input type="file" accept="image/*" class="hidden" onchange="handlePhImageUpload(${i}, event)">
+                            </label>
+                        `}
+                    </td>
+                </tr>`;
+            }).join('');
+        }
+
+        function updateMatrixField(idx, field, val) {
+            state.labLog.matrix[idx][field] = val;
+            saveState();
+        }
+
+        function renderMatrixTable() {
+            const tbody = document.getElementById('matrixTableBody');
+            tbody.innerHTML = state.labLog.matrix.map((m, i) => `
+                <tr class="hover:bg-slate-50">
+                    <td class="py-2 px-3 font-semibold text-slate-700">${escapeHtml(m.criteria)}</td>
+                    <td class="py-1.5 px-1.5 bg-emerald-50/30"><input type="text" value="${escapeAttr(m.soapnuts)}" placeholder="..." oninput="updateMatrixField(${i}, 'soapnuts', this.value)" class="w-full px-2 py-1 rounded-lg border border-emerald-200 bg-white text-xs text-center"></td>
+                    <td class="py-1.5 px-1.5 bg-slate-50/50"><input type="text" value="${escapeAttr(m.woodash)}" placeholder="..." oninput="updateMatrixField(${i}, 'woodash', this.value)" class="w-full px-2 py-1 rounded-lg border border-slate-200 bg-white text-xs text-center"></td>
+                    <td class="py-1.5 px-1.5 bg-amber-50/30"><input type="text" value="${escapeAttr(m.kombucha)}" placeholder="..." oninput="updateMatrixField(${i}, 'kombucha', this.value)" class="w-full px-2 py-1 rounded-lg border border-amber-200 bg-white text-xs text-center"></td>
+                    <td class="py-1.5 px-1.5 bg-blue-50/30"><input type="text" value="${escapeAttr(m.commercial)}" placeholder="..." oninput="updateMatrixField(${i}, 'commercial', this.value)" class="w-full px-2 py-1 rounded-lg border border-blue-200 bg-white text-xs text-center"></td>
+                </tr>
+            `).join('');
+        }
+
+        function syncRanking() {
+            state.labLog.ranking = {
+                cleanest: document.getElementById('rankCleanest').value,
+                cheapest: document.getElementById('rankCheapest').value,
+                gentlest: document.getElementById('rankGentlest').value,
+                recommended: document.getElementById('rankRecommended').value,
+                reason: document.getElementById('rankReason').value
+            };
+            saveState();
+        }
+
+        // ============================================================
+        // TAB 4: APPROVAL, PROGRESS & SUMMARY TABLE
+        // ============================================================
+        function syncApproval() {
+            const checked = document.querySelector('input[name="gvStatus"]:checked');
+            state.approval.status = checked ? checked.value : 'Chờ duyệt';
+            state.approval.comment = document.getElementById('gvComment').value;
+            state.approval.teacherName = document.getElementById('gvName').value;
+            state.approval.date = document.getElementById('gvDate').value;
+            saveState();
+        }
+
+        function updateProgressAndSummary() {
+            // Tab 1
+            const named = state.tasks.filter(t => t.name.trim()).length;
+            const rulesDone = state.rules.filter(Boolean).length;
+            const p1 = Math.round(((named / Math.max(1, state.tasks.length)) * 0.7 + (rulesDone / 3) * 0.3) * 100);
+
+            // Tab 2
+            let p2 = 0;
+            if (state.proposal.science.every(s => s.active.trim())) p2 += 20;
+            if (state.proposal.ecoReason.trim()) p2 += 15;
+            if (state.proposal.costs.some(c => c.cost500 !== '')) p2 += 15;
+            const procFilled = state.proposal.processes.reduce((acc, pr) => acc + (pr.s1.trim() ? 1 : 0) + (pr.s2.trim() ? 1 : 0) + (pr.s3.trim() ? 1 : 0), 0);
+            p2 += Math.round((procFilled / 9) * 35);
+            if (state.proposal.plan1.trim() && state.proposal.plan2.trim()) p2 += 15;
+
+            // Tab 3
+            let p3 = 0;
+            if (state.labLog.entries.some(e => e.action.trim())) p3 += 20;
+            const phDone = state.labLog.yieldPh.filter(y => y.ph2 !== '').length;
+            p3 += Math.round((phDone / 3) * 35);
+            if (state.labLog.matrix.some(m => m.soapnuts.trim() || m.woodash.trim())) p3 += 25;
+            if (state.labLog.ranking.reason.trim()) p3 += 20;
+
+            const overall = Math.round((p1 + p2 + p3) / 3);
+            document.getElementById('badge-tab1').textContent = `${p1}%`;
+            document.getElementById('badge-tab2').textContent = `${p2}%`;
+            document.getElementById('badge-tab3').textContent = `${p3}%`;
+            document.getElementById('overallProgressBar').style.width = `${overall}%`;
+            document.getElementById('overallProgressText').textContent = `${overall}%`;
+
+            // Render Tab 4 Summary Comparison Table
+            const tbody = document.getElementById('summaryTableBody');
+            tbody.innerHTML = PRODUCTS.map((p, i) => {
+                const { c1000, savings } = getCostMetrics(i);
+                const y = state.labLog.yieldPh[i];
+                const v0 = parseFloat(y.v0) || 0;
+                const v1 = parseFloat(y.v1) || 0;
+                const hPct = v0 > 0 ? ((v1 / v0) * 100).toFixed(1) : '0.0';
+                const badge = getPhBadgeInfo(i, y.ph2);
+                const isRec = state.labLog.ranking.recommended === p.shortName;
+                return `
+                <tr class="${isRec ? 'bg-emerald-50/90 font-semibold' : ''}">
+                    <td class="py-2.5 px-3 font-bold text-eco-900">${p.label} ${isRec ? '<span class="ml-1 text-[10px] px-1.5 py-0.5 rounded-full bg-amber-200 text-amber-900">🏆 Đề xuất</span>' : ''}</td>
+                    <td class="py-2.5 px-2 text-right font-bold">${c1000.toLocaleString('vi-VN')} đ</td>
+                    <td class="py-2.5 px-2 text-center font-bold text-emerald-700">${savings.toFixed(1)}%</td>
+                    <td class="py-2.5 px-2 text-center font-bold text-blue-700">${hPct}%</td>
+                    <td class="py-2.5 px-2 text-center font-extrabold text-eco-800">${y.ph2 ? `pH ${y.ph2}` : '--'}</td>
+                    <td class="py-2.5 px-3 text-center"><span class="inline-block px-2 py-0.5 rounded-full text-[11px] ${badge.cls}">${badge.text}</span></td>
+                </tr>`;
+            }).join('');
+        }
+
+        // ============================================================
+        // GEMINI API (Exponential Backoff)
+        // ============================================================
+        async function fetchGeminiWithBackoff(systemPrompt, userQuery) {
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+            const payload = {
+                contents: [{ parts: [{ text: userQuery }] }],
+                systemInstruction: { parts: [{ text: systemPrompt }] }
+            };
+            const delays = [1000, 2000, 4000, 8000, 16000];
+            for (let attempt = 0; attempt <= delays.length; attempt++) {
+                try {
+                    const res = await fetch(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                    const data = await res.json();
+                    const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+                    if (text) return text;
+                    throw new Error('Empty response');
+                } catch (err) {
+                    if (attempt === delays.length) throw err;
+                    await new Promise(r => setTimeout(r, delays[attempt]));
+                }
+            }
+        }
+
+        function formatAiResponse(text) {
+            return escapeHtml(text)
+                .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+                .replace(/\*(.*?)\*/g, '<em>$1</em>')
+                .replace(/^### (.*$)/gim, '<h4>$1</h4>')
+                .replace(/^## (.*$)/gim, '<h4>$1</h4>')
+                .replace(/\n/g, '<br>');
+        }
+
+        async function callAiEnglishReview() {
+            const procText = state.proposal.processes.map((pr, i) =>
+                `[${PRODUCTS[i].shortName}]:\n- Step 1: ${pr.s1 || '(trống)'}\n- Step 2: ${pr.s2 || '(trống)'}\n- Step 3: ${pr.s3 || '(trống)'}`
+            ).join('\n\n');
+
+            if (!state.proposal.ecoReason.trim() && state.proposal.processes.every(pr => !pr.s1.trim() && !pr.s2.trim() && !pr.s3.trim())) {
+                showToast('Hãy viết nội dung Tiếng Anh trước khi nhờ Trợ lý AI chấm!', 'error');
+                return;
+            }
+
+            const btn = document.getElementById('aiEnglishBtn');
+            const spinner = document.getElementById('aiEnglishSpinner');
+            const btnText = document.getElementById('aiEnglishBtnText');
+            const box = document.getElementById('aiEnglishResult');
+
+            btn.disabled = true;
+            spinner.classList.remove('hidden');
+            btnText.textContent = 'Đang chấm bài 3 quy trình...';
+            box.classList.remove('hidden');
+            box.innerHTML = '<p class="text-slate-500 italic">Trợ lý AI đang kiểm tra Câu bị động và từ vựng Unit 2 cho cả 3 sản phẩm...</p>';
+
+            const systemPrompt = "Bạn là giáo viên Tiếng Anh lớp 10 (sách Global Success – Unit 2: Humans and the Environment) tại Trường THPT Ea Súp. Học sinh đang làm dự án STEAM chế tạo Bộ 3 nước rửa chén sinh học (Quả bồ hòn, Tro bếp, Nấm Kombucha). Hãy nhận xét súc tích, thân thiện theo 3 mục: (1) Kiểm tra đúng/sai Câu bị động (is/are + V3/ed) của từng quy trình 3 sản phẩm & sửa lỗi trực tiếp; (2) Nhận xét phần giải thích thân thiện môi trường (từ vựng Unit 2) và Green Message (be going to / will); (3) Chấm điểm tham khảo thang 10 và lời khen/động viên.";
+            const userQuery = `[Eco-Friendly Reason]:\n${state.proposal.ecoReason || '(trống)'}\n\n[3 Making Processes - Passive Voice]:\n${procText}\n\n[Green Message]:\n1. (be going to): ${state.proposal.plan1 || '(trống)'}\n2. (will): ${state.proposal.plan2 || '(trống)'}`;
+
+            try {
+                const reply = await fetchGeminiWithBackoff(systemPrompt, userQuery);
+                box.innerHTML = formatAiResponse(reply);
+                showToast('Trợ lý AI đã chấm xong bài Tiếng Anh!');
+            } catch (e) {
+                box.innerHTML = '<p class="text-red-600 font-semibold">Không thể kết nối Trợ lý AI lúc này. Vui lòng thử lại sau.</p>';
+            } finally {
+                btn.disabled = false;
+                spinner.classList.add('hidden');
+                btnText.textContent = '🤖 Nhờ Trợ lý AI chấm & sửa bài';
+            }
+        }
+
+        async function callAiScienceAdvisor() {
+            const yieldPhSummary = state.labLog.yieldPh.map((y, i) => {
+                const v0 = parseFloat(y.v0) || 0;
+                const v1 = parseFloat(y.v1) || 0;
+                const h = v0 > 0 ? ((v1 / v0) * 100).toFixed(1) : '0';
+                return `- ${PRODUCTS[i].shortName} (pH chuẩn ${PRODUCTS[i].phRange}): V0=${v0}ml, V1=${v1}ml (H=${h}%), pH1=${y.ph1 || '?'}, pH2=${y.ph2 || '?'}`;
+            }).join('\n');
+
+            const matrixSummary = state.labLog.matrix.map(m =>
+                `- ${m.criteria}: Bồ hòn(${m.soapnuts || '?'}) | Tro(${m.woodash || '?'}) | Kombucha(${m.kombucha || '?'}) | Công nghiệp(${m.commercial || '?'})`
+            ).join('\n');
+
+            const issues = state.labLog.entries.filter(e => e.issue.trim()).map(e => `- ${e.product}: ${e.issue}`).join('\n');
+
+            const btn = document.getElementById('aiScienceBtn');
+            const spinner = document.getElementById('aiScienceSpinner');
+            const btnText = document.getElementById('aiScienceBtnText');
+            const box = document.getElementById('aiScienceResult');
+
+            btn.disabled = true;
+            spinner.classList.remove('hidden');
+            btnText.textContent = 'Đang phân tích 3 sản phẩm...';
+            box.classList.remove('hidden');
+            box.innerHTML = '<p class="text-slate-500 italic">Trợ lý AI đang phân tích số liệu hiệu suất H%, độ pH và ma trận đối chứng 4 mẫu...</p>';
+
+            const systemPrompt = "Bạn là cố vấn khoa học STEAM (Hóa học & Sinh học THPT) thân thiện. Học sinh lớp 10 làm dự án so sánh 3 loại nước rửa chén sinh học (Quả bồ hòn, Tro bếp, Nấm Kombucha) đối chứng với hàng công nghiệp. Dựa trên số liệu thật nhóm cung cấp, hãy tư vấn ngắn gọn 3 mục: (1) Đánh giá độ pH và hiệu suất H% của từng sản phẩm + cách khắc phục sự cố (nếu có); (2) Nhận xét khoa học về kết quả đối chứng 4 mẫu & lựa chọn sản phẩm tối ưu của nhóm; (3) Gợi ý 2 câu Tiếng Anh ấn tượng (có số liệu so sánh) để nhóm chốt bài thuyết trình.";
+            const userQuery = `[Hiệu suất & pH 3 SP]:\n${yieldPhSummary}\n\n[Ma trận đối chứng 4 mẫu]:\n${matrixSummary}\n\n[Sự cố ghi nhận]:\n${issues || 'Không có'}\n\n[Kết luận của nhóm]: Đề xuất dùng lâu dài: ${state.labLog.ranking.recommended} – Lý do: ${state.labLog.ranking.reason || '(chưa ghi)'}`;
+
+            try {
+                const reply = await fetchGeminiWithBackoff(systemPrompt, userQuery);
+                box.innerHTML = formatAiResponse(reply);
+                showToast('Trợ lý AI đã phân tích xong kết quả 3 sản phẩm!');
+            } catch (e) {
+                box.innerHTML = '<p class="text-red-600 font-semibold">Không thể kết nối Trợ lý AI lúc này. Vui lòng thử lại sau.</p>';
+            } finally {
+                btn.disabled = false;
+                spinner.classList.add('hidden');
+                btnText.textContent = '🔬 Hỏi Trợ lý AI phân tích 3 SP & pH';
+            }
+        }
+
+        // ============================================================
+        // PAPERLESS UTILITIES (COPY, JSON EXPORT/IMPORT, SAMPLE, RESET)
+        // ============================================================
+        function copyZaloReport() {
+            const prodLines = PRODUCTS.map((p, i) => {
+                const { c1000, savings } = getCostMetrics(i);
+                const y = state.labLog.yieldPh[i];
+                const h = (parseFloat(y.v0) || 0) > 0 ? (((parseFloat(y.v1) || 0) / parseFloat(y.v0)) * 100).toFixed(1) : '0';
+                return `• ${p.shortName}: ${c1000.toLocaleString('vi-VN')}đ/L (Tiết kiệm ${savings.toFixed(1)}%) | H=${h}% | pH=${y.ph2 || '?'}`;
+            }).join('\n');
+
+            const text = `🌿 BÁO CÁO HỒ SƠ ĐIỆN TỬ STEAM 4.0 – BỘ 3 SẢN PHẨM
+🏫 Trường THPT Ea Súp – Tổ Tiếng Anh (Unit 2 – Tiếng Anh 10)
+────────────────────
+📌 Lớp: ${state.general.className || '...'} | ${state.general.group}
+🏷️ Bộ thương hiệu xanh: ${state.general.brand || '...'}
+📅 Ngày lập: ${state.general.date}
+────────────────────
+📊 TỔNG HỢP 3 SẢN PHẨM (500 ml/SP):
+${prodLines}
+────────────────────
+🏆 KẾT LUẬN ĐỐI CHỨNG 4 MẪU:
+• Sạch nhất: ${state.labLog.ranking.cleanest} | Rẻ nhất: ${state.labLog.ranking.cheapest} | Dịu nhẹ nhất: ${state.labLog.ranking.gentlest}
+• Đề xuất dùng lâu dài: ${state.labLog.ranking.recommended}
+────────────────────
+✍️ PHÊ DUYỆT GV: ${state.approval.status} ${state.approval.teacherName ? `(${state.approval.teacherName})` : ''}`;
+
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand('copy');
+                showToast('Đã sao chép báo cáo Bộ 3 sản phẩm! Hãy dán vào Zalo/Classroom.', 'info');
+            } catch (e) {
+                showToast('Không thể sao chép tự động.', 'error');
+            }
+            document.body.removeChild(ta);
+        }
+
+        function exportJsonFile() {
+            const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            const safeClass = (state.general.className || '10A').replace(/\s+/g, '');
+            a.href = url;
+            a.download = `HoSo_STEAM_Trio_${safeClass}_${state.general.group.replace(/\s+/g, '')}.json`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast('Đã xuất file dữ liệu (.json) thành công!');
+        }
+
+        function importJsonFile(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                try {
+                    const parsed = JSON.parse(ev.target.result);
+                    state = Object.assign(createEmptyState(), parsed);
+                    saveState();
+                    renderAll();
+                    showToast('Đã nhập lại toàn bộ hồ sơ từ file (.json)!');
+                } catch (err) {
+                    showToast('File không đúng định dạng (.json)!', 'error');
+                }
+            };
+            reader.readAsText(file);
+            e.target.value = '';
+        }
+
+        function loadSampleData() {
+            state = createEmptyState();
+            state.general = { className: '10A1', group: 'Nhóm 1', brand: 'Ea Sup Green Trio', date: new Date().toISOString().slice(0, 10) };
+            const names = ['Nguyễn Minh Anh', 'Trần Quốc Bảo', 'Lê Thị Thu Hà', 'Phạm Gia Huy', 'Hoàng Ngọc Lan', 'Đặng Tuấn Kiệt', 'Võ Thảo Vy', 'Bùi Đức Mạnh'];
+            state.tasks.forEach((t, i) => { t.name = names[i] || ''; t.progress = 100; t.confirmed = true; });
+            state.rules = [true, true, true];
+
+            state.proposal.science = PRODUCTS.map(p => ({ key: p.key, active: p.hintActive, mech: p.hintMech, targetPh: p.phRange }));
+            state.proposal.ecoReason = 'Our Ea Sup Green Trio is eco-friendly and sustainable because all three cleansers are made from 100% natural ingredients. They are chemical-free and biodegradable, which helps prevent water pollution in our local community.';
+            state.proposal.marketPrice = 36000;
+            state.proposal.costs = [
+                { key: 'soapnuts', ingredients: '50g vỏ bồ hòn khô, vỏ cam, 3g muối', cost500: '6500' },
+                { key: 'woodash', ingredients: '150g tro củi sạch (tận dụng), 1 quả chanh', cost500: '2000' },
+                { key: 'kombucha', ingredients: 'Con giống SCOBY, 40g đường, trà, vỏ cam', cost500: '4500' }
+            ];
+            state.proposal.processes = [
+                {
+                    key: 'soapnuts',
+                    s1: 'First, 50g of dried soapnuts are soaked in 500ml of clean water for 10 hours.',
+                    s2: 'Next, the mixture is boiled gently for 30 minutes to extract natural saponin.',
+                    s3: 'Finally, the liquid is filtered through a cloth, mixed with orange peels, and checked for pH 5.2.'
+                },
+                {
+                    key: 'woodash',
+                    s1: 'First, 150g of sifted wood ash is mixed with 500ml of water and stirred well.',
+                    s2: 'Next, the mixture is left to settle for 24 hours so the clear alkaline water separates.',
+                    s3: 'Finally, the clear liquid is filtered carefully and lemon juice is added to adjust the pH to 8.2.'
+                },
+                {
+                    key: 'kombucha',
+                    s1: 'First, sweet tea is prepared and cooled before a SCOBY culture is added in a glass jar.',
+                    s2: 'Next, the jar is covered with a breathable cloth and fermented for 14 days.',
+                    s3: 'Finally, the fermented liquid is filtered, infused with citrus peels, and tested at pH 4.2.'
+                }
+            ];
+            state.proposal.plan1 = 'We are going to share our Eco-Cleanser Trio comparison results with all classes at Ea Sup High School.';
+            state.proposal.plan2 = 'Switching to these biodegradable cleansers will significantly reduce chemical waste and protect our hands.';
+
+            state.labLog.entries = [
+                { product: 'Nấm Kombucha', date: 'Tuần 1', action: 'Pha trà đường và ủ con giống SCOBY trong bình thủy tinh', observe: 'Bắt đầu xuất hiện lớp váng mỏng trên bề mặt', issue: 'Không có (buộc vải mùng thoáng khí)', person: 'Phạm Gia Huy' },
+                { product: 'Quả bồ hòn', date: 'Tuần 2', action: 'Ngâm 10h, đun nhỏ lửa 30 phút và lọc lấy 375ml nước trong', observe: 'Màu nâu hổ phách, bọt mịn, mùi cam thơm nhẹ', issue: 'Hơi ít bọt nên vò kỹ vỏ trước khi lọc', person: 'Trần Quốc Bảo' },
+                { product: 'Tro bếp', date: 'Tuần 2', action: 'Ngâm lắng 24h, lọc 2 lớp vải màn và nhỏ nước cốt chanh', observe: 'Nước trong suốt, trơn nhẹ', issue: 'pH ban đầu 9.6 khá cao, đã thêm 10ml nước cốt chanh hạ về 8.2', person: 'Lê Thị Thu Hà' }
+            ];
+            state.labLog.yieldPh = [
+                { key: 'soapnuts', v0: 500, v1: '375', ph1: '5.1', ph2: '5.2', phImage: '' },
+                { key: 'woodash', v0: 500, v1: '390', ph1: '9.6', ph2: '8.2', phImage: '' },
+                { key: 'kombucha', v0: 500, v1: '420', ph1: '3.8', ph2: '4.2', phImage: '' }
+            ];
+            state.labLog.matrix = [
+                { criteria: 'Lượng dung dịch cần dùng (ml)', soapnuts: '5 ml', woodash: '4 ml', kombucha: '6 ml', commercial: '3 ml' },
+                { criteria: 'Thời gian rửa sạch (giây)', soapnuts: '25 giây', woodash: '20 giây', kombucha: '32 giây', commercial: '18 giây' },
+                { criteria: 'Độ sạch dầu mỡ (1–5 sao)', soapnuts: '4.5 ⭐', woodash: '5.0 ⭐', kombucha: '4.0 ⭐', commercial: '5.0 ⭐' },
+                { criteria: 'Lượng nước cần tráng lại', soapnuts: 'Ít (1 lần)', woodash: 'Ít (1 lần)', kombucha: 'Rất ít', commercial: 'Nhiều (2–3 lần)' },
+                { criteria: 'Mùi hương lưu lại trên đĩa', soapnuts: 'Thơm cam nhẹ', woodash: 'Không mùi', kombucha: 'Chua dịu', commercial: 'Hương liệu đậm' },
+                { criteria: 'Cảm giác trên da tay sau rửa', soapnuts: 'Mềm mại nhất', woodash: 'Hơi khô nhẹ', kombucha: 'Dịu nhẹ', commercial: 'Khô da tay' }
+            ];
+            state.labLog.ranking = {
+                cleanest: 'Tro bếp',
+                cheapest: 'Tro bếp',
+                gentlest: 'Quả bồ hòn',
+                recommended: 'Quả bồ hòn',
+                reason: 'Quả bồ hòn cân bằng tốt nhất giữa khả năng sạch dầu mỡ (4.5 sao), độ pH 5.2 cực kỳ dịu nhẹ da tay, hương cam tự nhiên và dễ làm trong 1 ngày.'
+            };
+            state.approval = {
+                status: 'Duyệt – Cho phép chế tạo 3 SP',
+                comment: 'Bộ hồ sơ 3 sản phẩm rất khoa học, phân công rõ ràng, ma trận đối chứng thuyết phục!',
+                teacherName: 'Cô Phạm Thị Thu Hà',
+                date: new Date().toISOString().slice(0, 10)
+            };
+
+            saveState();
+            renderAll();
+            showToast('Đã nạp dữ liệu mẫu Bộ 3 sản phẩm hoàn chỉnh! Hãy thử Trợ lý AI ở Tab 2 & Tab 3.');
+        }
+
+        function confirmResetAll() {
+            openModal('Làm mới toàn bộ hồ sơ', 'Tất cả dữ liệu đang nhập ở 4 Tab sẽ bị xóa trắng. Bạn chắc chắn chứ?', () => {
+                state = createEmptyState();
+                saveState();
+                renderAll();
+                document.getElementById('aiEnglishResult').classList.add('hidden');
+                document.getElementById('aiScienceResult').classList.add('hidden');
+                showToast('Đã làm mới toàn bộ hồ sơ!', 'info');
+            });
+        }
+
+        // ============================================================
+        // FULL RENDER & ESCAPE HELPERS
+        // ============================================================
+        function renderAll() {
+            document.getElementById('gClass').value = state.general.className || '';
+            document.getElementById('gGroup').value = state.general.group || 'Nhóm 1';
+            document.getElementById('gBrand').value = state.general.brand || '';
+            document.getElementById('gDate').value = state.general.date || new Date().toISOString().slice(0, 10);
+
+            renderTasks();
+
+            renderScienceTable();
+            document.getElementById('p2EcoReason').value = state.proposal.ecoReason || '';
+            document.getElementById('p2MarketPrice').value = state.proposal.marketPrice || 36000;
+            renderCostTable();
+            renderProcessTable();
+            document.getElementById('p2Plan1').value = state.proposal.plan1 || '';
+            document.getElementById('p2Plan2').value = state.proposal.plan2 || '';
+
+            renderLogTable();
+            renderYieldPhTable();
+            renderMatrixTable();
+            document.getElementById('rankCleanest').value = state.labLog.ranking.cleanest || 'Tro bếp';
+            document.getElementById('rankCheapest').value = state.labLog.ranking.cheapest || 'Tro bếp';
+            document.getElementById('rankGentlest').value = state.labLog.ranking.gentlest || 'Quả bồ hòn';
+            document.getElementById('rankRecommended').value = state.labLog.ranking.recommended || 'Quả bồ hòn';
+            document.getElementById('rankReason').value = state.labLog.ranking.reason || '';
+
+            document.querySelectorAll('input[name="gvStatus"]').forEach(r => { r.checked = (r.value === state.approval.status); });
+            document.getElementById('gvComment').value = state.approval.comment || '';
+            document.getElementById('gvName').value = state.approval.teacherName || '';
+            document.getElementById('gvDate').value = state.approval.date || '';
+
+            updateProgressAndSummary();
+        }
+
+        function escapeHtml(str) {
+            return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        }
+        function escapeAttr(str) {
+            return escapeHtml(str).replace(/'/g, '&#39;');
+        }
+    </script>
+</body>
+</html>
