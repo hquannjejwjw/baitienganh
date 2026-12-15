@@ -114,8 +114,9 @@
                 <button type="button" onclick="loadSampleData()" class="px-3 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-900 text-xs font-bold shadow-xs transition">
                     📝 Nạp dữ liệu mẫu 3 SP
                 </button>
-                <span id="saveStatus" class="hidden sm:inline-flex text-xs bg-white/15 px-3 py-1.5 rounded-full text-emerald-100 font-medium items-center gap-1.5">
-                    <span class="w-2 h-2 rounded-full bg-emerald-400"></span> Đã tự động lưu
+                <span id="saveStatus" class="inline-flex text-xs bg-white/15 px-3 py-1.5 rounded-full text-emerald-100 font-medium items-center gap-1.5">
+                    <span id="syncDot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+                    <span id="syncText">Đang kết nối đám mây...</span>
                 </span>
             </div>
         </div>
@@ -124,12 +125,15 @@
     <!-- Main Container -->
     <main class="max-w-6xl mx-auto px-3 sm:px-6 mt-4 space-y-4">
 
-        <!-- Shared General Info Bar (Synced across all 4 Tabs) -->
+        <!-- Shared General Info Bar (Synced across all 4 Tabs + Cloud Room Selector) -->
         <section class="bg-white rounded-2xl shadow-sm border border-eco-border p-4 sm:p-5">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-3 pb-2 border-b border-slate-100">
                 <div>
-                    <h2 class="text-sm sm:text-base font-bold text-eco-800">Thông tin chung Bộ 3 Sản Phẩm (Đồng bộ cả 3 Phụ lục)</h2>
-                    <p class="text-xs text-slate-500">Tiếng Anh 10 Global Success – Unit 2: Humans and the Environment • Mỗi nhóm chế tạo & đối chứng đủ 3 dòng (500 ml/SP)</p>
+                    <h2 class="text-sm sm:text-base font-bold text-eco-800 flex items-center gap-2">
+                        Thông tin chung Bộ 3 Sản Phẩm
+                        <span id="cloudRoomBadge" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-100 text-eco-900">Phòng đồng bộ: chung_nhom-1</span>
+                    </h2>
+                    <p class="text-xs text-slate-500">Chọn đúng <strong>Lớp</strong> và <strong>Nhóm</strong> để dữ liệu tự động đồng bộ trực tuyến cho cả nhóm & Giáo viên cùng xem</p>
                 </div>
                 <!-- Overall Progress Badge -->
                 <div class="no-print flex items-center gap-2 bg-eco-50 px-3 py-1.5 rounded-xl border border-eco-border">
@@ -144,14 +148,14 @@
             <!-- General Fields -->
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-3.5">
                 <div>
-                    <label for="gClass" class="block text-xs font-semibold text-slate-700 mb-1">Lớp <span class="text-red-500">*</span></label>
-                    <input type="text" id="gClass" placeholder="VD: 10A1" oninput="syncGeneral()"
-                        class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-eco-700/30 focus:border-eco-700">
+                    <label for="gClass" class="block text-xs font-semibold text-slate-700 mb-1">Lớp (Mã phòng đồng bộ) <span class="text-red-500">*</span></label>
+                    <input type="text" id="gClass" placeholder="VD: 10A1" oninput="handleRoomChange()"
+                        class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-eco-700/30 focus:border-eco-700">
                 </div>
                 <div>
                     <label for="gGroup" class="block text-xs font-semibold text-slate-700 mb-1">Nhóm <span class="text-red-500">*</span></label>
-                    <select id="gGroup" onchange="syncGeneral()"
-                        class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-eco-700/30 focus:border-eco-700">
+                    <select id="gGroup" onchange="handleRoomChange()"
+                        class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-semibold bg-white focus:outline-none focus:ring-2 focus:ring-eco-700/30 focus:border-eco-700">
                         <option value="Nhóm 1">Nhóm 1</option>
                         <option value="Nhóm 2">Nhóm 2</option>
                         <option value="Nhóm 3">Nhóm 3</option>
@@ -663,12 +667,197 @@
         </footer>
     </main>
 
+    <!-- Firebase SDK & Real-time Firestore Sync Module -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // Cấu hình Firebase của bạn
+        const firebaseConfig = {
+            apiKey: "AIzaSyCJ3t3-RVOIA6EEdlrPFPtnIexMfc8WFjM",
+            authDomain: "hquan-b612d.firebaseapp.com",
+            projectId: "hquan-b612d",
+            storageBucket: "hquan-b612d.firebasestorage.app",
+            messagingSenderId: "375587317747",
+            appId: "1:375587317747:web:45d768f6b0d8ec883d9486",
+            measurementId: "G-618BEGZHTY"
+        };
+
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'easup-steam-trio-40';
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        let currentUserId = 'guest_user';
+        let cloudReady = false;
+        let unsubscribeDoc = null;
+        let saveDebounceTimer = null;
+        let lastRemoteJson = '';
+
+        // Cập nhật trạng thái đồng bộ trên thanh tiêu đề
+        function setSyncIndicator(status, text) {
+            const dot = document.getElementById('syncDot');
+            const label = document.getElementById('syncText');
+            if (!dot || !label) return;
+            dot.className = 'w-2 h-2 rounded-full';
+            if (status === 'synced') {
+                dot.classList.add('bg-emerald-400');
+            } else if (status === 'syncing') {
+                dot.classList.add('bg-amber-400', 'animate-pulse');
+            } else {
+                dot.classList.add('bg-red-400');
+            }
+            label.textContent = text;
+        }
+
+        // Tạo mã phòng duy nhất theo Lớp + Nhóm (VD: 10a1_nhom-1)
+        function getRoomId() {
+            const cls = (window.state?.general?.className || 'chung').trim().toLowerCase()
+                .normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]/g, '') || 'chung';
+            const grp = (window.state?.general?.group || 'Nhóm 1').trim().toLowerCase()
+                .normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-');
+            return `${cls}_${grp}`;
+        }
+
+        function updateRoomBadge() {
+            const badge = document.getElementById('cloudRoomBadge');
+            if (badge) badge.textContent = `Phòng đồng bộ: ${getRoomId()}`;
+        }
+
+        // Lắng nghe dữ liệu trực tuyến từ Firestore cho phòng hiện tại
+        function subscribeToCurrentRoom() {
+            updateRoomBadge();
+            if (!cloudReady) return;
+
+            if (unsubscribeDoc) {
+                unsubscribeDoc();
+                unsubscribeDoc = null;
+            }
+
+            const roomId = getRoomId();
+            const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'steam_profiles', roomId);
+            setSyncIndicator('syncing', 'Đang tải dữ liệu phòng...');
+
+            unsubscribeDoc = onSnapshot(docRef, (snap) => {
+                if (snap.exists()) {
+                    const remoteData = snap.data();
+                    if (remoteData && remoteData.payload) {
+                        const incomingJson = remoteData.payload;
+                        if (incomingJson !== lastRemoteJson) {
+                            lastRemoteJson = incomingJson;
+                            try {
+                                const parsed = JSON.parse(incomingJson);
+                                const keepClass = window.state.general.className;
+                                const keepGroup = window.state.general.group;
+                                window.state = Object.assign(window.createEmptyState(), parsed);
+                                if (!window.state.general.className && keepClass) {
+                                    window.state.general.className = keepClass;
+                                }
+                                if (keepGroup) {
+                                    window.state.general.group = keepGroup;
+                                }
+                                try {
+                                    localStorage.setItem(`easup_steam_${roomId}`, incomingJson);
+                                } catch (_) {}
+                                window.renderAll();
+                            } catch (err) {
+                                console.error('Lỗi giải mã dữ liệu đồng bộ:', err);
+                            }
+                        }
+                    }
+                    setSyncIndicator('synced', `Đã đồng bộ (${roomId})`);
+                } else {
+                    lastRemoteJson = '';
+                    setSyncIndicator('synced', `Phòng mới sẵn sàng (${roomId})`);
+                }
+            }, (error) => {
+                console.warn('Firestore chưa mở quyền hoặc chưa tạo:', error.code || error.message);
+                setSyncIndicator('error', 'Lưu tạm trên máy (Hãy mở Rules Firestore)');
+            });
+        }
+
+        // Ghi dữ liệu lên Firestore (có debounce 600ms để gõ mượt)
+        window.pushStateToCloud = function () {
+            updateRoomBadge();
+            const roomId = getRoomId();
+            const payloadStr = JSON.stringify(window.state);
+
+            // Lưu dự phòng ngay trên trình duyệt
+            try {
+                localStorage.setItem(`easup_steam_${roomId}`, payloadStr);
+            } catch (_) {}
+
+            if (!cloudReady) return;
+
+            setSyncIndicator('syncing', 'Đang đồng bộ lên đám mây...');
+            if (saveDebounceTimer) clearTimeout(saveDebounceTimer);
+
+            saveDebounceTimer = setTimeout(async () => {
+                try {
+                    if (payloadStr.length > 900000) {
+                        window.showToast('Dữ liệu (kèm ảnh pH) quá lớn (>900KB), hãy chọn ảnh nhẹ hơn để đồng bộ!', 'error');
+                        setSyncIndicator('error', 'Vượt dung lượng 1MB');
+                        return;
+                    }
+                    lastRemoteJson = payloadStr;
+                    const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'steam_profiles', roomId);
+                    await setDoc(docRef, {
+                        roomId: roomId,
+                        className: window.state.general.className || '',
+                        group: window.state.general.group || 'Nhóm 1',
+                        payload: payloadStr,
+                        updatedAt: new Date().toISOString(),
+                        updatedBy: currentUserId
+                    });
+                    setSyncIndicator('synced', `Đã đồng bộ (${roomId})`);
+                } catch (err) {
+                    console.warn('Lỗi lưu Firestore:', err.code || err.message);
+                    setSyncIndicator('error', 'Chưa lưu đám mây (Kiểm tra Firestore Rules)');
+                }
+            }, 600);
+        };
+
+        window.switchCloudRoom = function () {
+            const roomId = getRoomId();
+            try {
+                const cached = localStorage.getItem(`easup_steam_${roomId}`);
+                if (cached) {
+                    const keepClass = window.state.general.className;
+                    const keepGroup = window.state.general.group;
+                    window.state = Object.assign(window.createEmptyState(), JSON.parse(cached));
+                    if (keepClass) window.state.general.className = keepClass;
+                    if (keepGroup) window.state.general.group = keepGroup;
+                    window.renderAll();
+                }
+            } catch (_) {}
+            subscribeToCurrentRoom();
+        };
+
+        // Tự động thử đăng nhập ẩn danh; nếu dự án chưa bật Auth thì vẫn kết nối thẳng Firestore
+        async function initFirebaseSync() {
+            try {
+                const cred = await signInAnonymously(auth);
+                if (cred && cred.user) {
+                    currentUserId = cred.user.uid;
+                }
+            } catch (err) {
+                // Bỏ qua lỗi auth/configuration-not-found để kết nối thẳng Firestore
+                currentUserId = 'public_client_' + Math.random().toString(36).slice(2, 8);
+            }
+            cloudReady = true;
+            subscribeToCurrentRoom();
+        }
+
+        initFirebaseSync();
+    </script>
+
+    <!-- Main Application Logic -->
     <script>
         // ============================================================
         // CONSTANTS & METADATA FOR THE 3 PRODUCTS
         // ============================================================
-        const STORAGE_KEY = 'easup_steam_trio_40_v2';
-        const apiKey = ""; // Canvas runtime automatically injects API key for gemini-3-flash-preview
+        const apiKey = ""; // Runtime key for Gemini
 
         const PRODUCTS = [
             {
@@ -726,7 +915,7 @@
             'Cảm giác trên da tay sau rửa'
         ];
 
-        function createEmptyState() {
+        window.createEmptyState = function () {
             return {
                 general: {
                     className: '',
@@ -768,17 +957,17 @@
                     date: ''
                 }
             };
-        }
+        };
 
-        let state = createEmptyState();
+        window.state = window.createEmptyState();
         let pendingModalAction = null;
+        let roomSwitchTimer = null;
 
         // ============================================================
-        // INIT & PERSISTENCE
+        // INIT & SYNC DISPATCHER
         // ============================================================
         document.addEventListener('DOMContentLoaded', () => {
-            loadState();
-            renderAll();
+            window.renderAll();
             document.getElementById('modalCancelBtn').addEventListener('click', closeModal);
             document.getElementById('modalConfirmBtn').addEventListener('click', () => {
                 if (typeof pendingModalAction === 'function') pendingModalAction();
@@ -786,25 +975,23 @@
             });
         });
 
-        function loadState() {
-            try {
-                const raw = localStorage.getItem(STORAGE_KEY);
-                if (raw) {
-                    const parsed = JSON.parse(raw);
-                    state = Object.assign(createEmptyState(), parsed);
-                }
-            } catch (e) {
-                state = createEmptyState();
+        function saveState() {
+            updateProgressAndSummary();
+            if (typeof window.pushStateToCloud === 'function') {
+                window.pushStateToCloud();
             }
         }
 
-        function saveState() {
-            try {
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-            } catch (e) {
-                showToast('Bộ nhớ trình duyệt đầy (hãy dùng ảnh pH dung lượng nhỏ hơn).', 'error');
-            }
-            updateProgressAndSummary();
+        // Khi đổi Lớp hoặc Nhóm -> chuyển sang phòng đồng bộ tương ứng trên Firestore
+        function handleRoomChange() {
+            state.general.className = document.getElementById('gClass').value.trim();
+            state.general.group = document.getElementById('gGroup').value;
+            if (roomSwitchTimer) clearTimeout(roomSwitchTimer);
+            roomSwitchTimer = setTimeout(() => {
+                if (typeof window.switchCloudRoom === 'function') {
+                    window.switchCloudRoom();
+                }
+            }, 500);
         }
 
         // ============================================================
@@ -826,7 +1013,7 @@
         }
 
         let toastTimer = null;
-        function showToast(msg, type = 'success') {
+        window.showToast = function (msg, type = 'success') {
             const toast = document.getElementById('toast');
             const icon = document.getElementById('toastIcon');
             document.getElementById('toastMessage').textContent = msg;
@@ -836,7 +1023,7 @@
             else { toast.classList.add('bg-eco-800'); icon.textContent = '✅'; }
             if (toastTimer) clearTimeout(toastTimer);
             toastTimer = setTimeout(() => toast.classList.add('hidden'), 3200);
-        }
+        };
 
         function openModal(title, message, onConfirm) {
             document.getElementById('modalTitle').textContent = title;
@@ -1112,15 +1299,32 @@
             saveState();
         }
 
+        // Tự động nén ảnh giấy pH trước khi đồng bộ lên đám mây
         function handlePhImageUpload(idx, e) {
             const file = e.target.files[0];
             if (!file) return;
             const reader = new FileReader();
             reader.onload = (ev) => {
-                state.labLog.yieldPh[idx].phImage = ev.target.result;
-                renderYieldPhTable();
-                saveState();
-                showToast(`Đã tải ảnh giấy pH cho ${PRODUCTS[idx].shortName}!`);
+                const img = new Image();
+                img.onload = () => {
+                    const canvas = document.createElement('canvas');
+                    const maxDim = 480;
+                    let w = img.width;
+                    let h = img.height;
+                    if (w > maxDim || h > maxDim) {
+                        if (w > h) { h = Math.round((h * maxDim) / w); w = maxDim; }
+                        else { w = Math.round((w * maxDim) / h); h = maxDim; }
+                    }
+                    canvas.width = w;
+                    canvas.height = h;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, w, h);
+                    state.labLog.yieldPh[idx].phImage = canvas.toDataURL('image/jpeg', 0.72);
+                    renderYieldPhTable();
+                    saveState();
+                    showToast(`Đã tải & đồng bộ ảnh giấy pH cho ${PRODUCTS[idx].shortName}!`);
+                };
+                img.src = ev.target.result;
             };
             reader.readAsDataURL(file);
         }
@@ -1206,12 +1410,10 @@
         }
 
         function updateProgressAndSummary() {
-            // Tab 1
             const named = state.tasks.filter(t => t.name.trim()).length;
             const rulesDone = state.rules.filter(Boolean).length;
             const p1 = Math.round(((named / Math.max(1, state.tasks.length)) * 0.7 + (rulesDone / 3) * 0.3) * 100);
 
-            // Tab 2
             let p2 = 0;
             if (state.proposal.science.every(s => s.active.trim())) p2 += 20;
             if (state.proposal.ecoReason.trim()) p2 += 15;
@@ -1220,7 +1422,6 @@
             p2 += Math.round((procFilled / 9) * 35);
             if (state.proposal.plan1.trim() && state.proposal.plan2.trim()) p2 += 15;
 
-            // Tab 3
             let p3 = 0;
             if (state.labLog.entries.some(e => e.action.trim())) p3 += 20;
             const phDone = state.labLog.yieldPh.filter(y => y.ph2 !== '').length;
@@ -1235,7 +1436,6 @@
             document.getElementById('overallProgressBar').style.width = `${overall}%`;
             document.getElementById('overallProgressText').textContent = `${overall}%`;
 
-            // Render Tab 4 Summary Comparison Table
             const tbody = document.getElementById('summaryTableBody');
             tbody.innerHTML = PRODUCTS.map((p, i) => {
                 const { c1000, savings } = getCostMetrics(i);
@@ -1436,10 +1636,10 @@ ${prodLines}
             reader.onload = (ev) => {
                 try {
                     const parsed = JSON.parse(ev.target.result);
-                    state = Object.assign(createEmptyState(), parsed);
+                    window.state = Object.assign(window.createEmptyState(), parsed);
                     saveState();
-                    renderAll();
-                    showToast('Đã nhập lại toàn bộ hồ sơ từ file (.json)!');
+                    window.renderAll();
+                    showToast('Đã nhập & đồng bộ toàn bộ hồ sơ từ file (.json)!');
                 } catch (err) {
                     showToast('File không đúng định dạng (.json)!', 'error');
                 }
@@ -1449,8 +1649,10 @@ ${prodLines}
         }
 
         function loadSampleData() {
-            state = createEmptyState();
-            state.general = { className: '10A1', group: 'Nhóm 1', brand: 'Ea Sup Green Trio', date: new Date().toISOString().slice(0, 10) };
+            const keepClass = state.general.className || '10A1';
+            const keepGroup = state.general.group || 'Nhóm 1';
+            window.state = window.createEmptyState();
+            state.general = { className: keepClass, group: keepGroup, brand: 'Ea Sup Green Trio', date: new Date().toISOString().slice(0, 10) };
             const names = ['Nguyễn Minh Anh', 'Trần Quốc Bảo', 'Lê Thị Thu Hà', 'Phạm Gia Huy', 'Hoàng Ngọc Lan', 'Đặng Tuấn Kiệt', 'Võ Thảo Vy', 'Bùi Đức Mạnh'];
             state.tasks.forEach((t, i) => { t.name = names[i] || ''; t.progress = 100; t.confirmed = true; });
             state.rules = [true, true, true];
@@ -1519,15 +1721,19 @@ ${prodLines}
             };
 
             saveState();
-            renderAll();
-            showToast('Đã nạp dữ liệu mẫu Bộ 3 sản phẩm hoàn chỉnh! Hãy thử Trợ lý AI ở Tab 2 & Tab 3.');
+            window.renderAll();
+            showToast('Đã nạp & đồng bộ dữ liệu mẫu Bộ 3 sản phẩm!');
         }
 
         function confirmResetAll() {
-            openModal('Làm mới toàn bộ hồ sơ', 'Tất cả dữ liệu đang nhập ở 4 Tab sẽ bị xóa trắng. Bạn chắc chắn chứ?', () => {
-                state = createEmptyState();
+            openModal('Làm mới toàn bộ hồ sơ', 'Tất cả dữ liệu đang nhập ở 4 Tab sẽ bị xóa trắng trên phòng đồng bộ này. Bạn chắc chắn chứ?', () => {
+                const keepClass = state.general.className;
+                const keepGroup = state.general.group;
+                window.state = window.createEmptyState();
+                state.general.className = keepClass;
+                state.general.group = keepGroup;
                 saveState();
-                renderAll();
+                window.renderAll();
                 document.getElementById('aiEnglishResult').classList.add('hidden');
                 document.getElementById('aiScienceResult').classList.add('hidden');
                 showToast('Đã làm mới toàn bộ hồ sơ!', 'info');
@@ -1537,7 +1743,7 @@ ${prodLines}
         // ============================================================
         // FULL RENDER & ESCAPE HELPERS
         // ============================================================
-        function renderAll() {
+        window.renderAll = function () {
             document.getElementById('gClass').value = state.general.className || '';
             document.getElementById('gGroup').value = state.general.group || 'Nhóm 1';
             document.getElementById('gBrand').value = state.general.brand || '';
@@ -1568,7 +1774,7 @@ ${prodLines}
             document.getElementById('gvDate').value = state.approval.date || '';
 
             updateProgressAndSummary();
-        }
+        };
 
         function escapeHtml(str) {
             return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
