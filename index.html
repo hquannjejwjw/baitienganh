@@ -667,16 +667,16 @@
         </footer>
     </main>
 
-    <!-- Firebase SDK & Real-time Firestore Sync Module -->
+    <!-- Firebase SDK & Real-time Database Sync Module -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-        import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-        import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        import { getDatabase, ref, set, onValue, off } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-database.js";
 
-        // Cấu hình Firebase của bạn
+        // Cấu hình Firebase Realtime Database của bạn
         const firebaseConfig = {
             apiKey: "AIzaSyCJ3t3-RVOIA6EEdlrPFPtnIexMfc8WFjM",
             authDomain: "hquan-b612d.firebaseapp.com",
+            databaseURL: "https://hquan-b612d-default-rtdb.asia-southeast1.firebasedatabase.app",
             projectId: "hquan-b612d",
             storageBucket: "hquan-b612d.firebasestorage.app",
             messagingSenderId: "375587317747",
@@ -684,14 +684,10 @@
             measurementId: "G-618BEGZHTY"
         };
 
-        const appId = typeof __app_id !== 'undefined' ? __app_id : 'easup-steam-trio-40';
         const app = initializeApp(firebaseConfig);
-        const auth = getAuth(app);
-        const db = getFirestore(app);
+        const db = getDatabase(app);
 
-        let currentUserId = 'guest_user';
-        let cloudReady = false;
-        let unsubscribeDoc = null;
+        let activeRef = null;
         let saveDebounceTimer = null;
         let lastRemoteJson = '';
 
@@ -725,23 +721,21 @@
             if (badge) badge.textContent = `Phòng đồng bộ: ${getRoomId()}`;
         }
 
-        // Lắng nghe dữ liệu trực tuyến từ Firestore cho phòng hiện tại
+        // Lắng nghe dữ liệu thời gian thực từ Realtime Database
         function subscribeToCurrentRoom() {
             updateRoomBadge();
-            if (!cloudReady) return;
-
-            if (unsubscribeDoc) {
-                unsubscribeDoc();
-                unsubscribeDoc = null;
+            if (activeRef) {
+                off(activeRef);
+                activeRef = null;
             }
 
             const roomId = getRoomId();
-            const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'steam_profiles', roomId);
-            setSyncIndicator('syncing', 'Đang tải dữ liệu phòng...');
+            activeRef = ref(db, `easup_steam_trio/${roomId}`);
+            setSyncIndicator('syncing', 'Đang kết nối phòng...');
 
-            unsubscribeDoc = onSnapshot(docRef, (snap) => {
-                if (snap.exists()) {
-                    const remoteData = snap.data();
+            onValue(activeRef, (snapshot) => {
+                if (snapshot.exists()) {
+                    const remoteData = snapshot.val();
                     if (remoteData && remoteData.payload) {
                         const incomingJson = remoteData.payload;
                         if (incomingJson !== lastRemoteJson) {
@@ -762,7 +756,7 @@
                                 } catch (_) {}
                                 window.renderAll();
                             } catch (err) {
-                                console.error('Lỗi giải mã dữ liệu đồng bộ:', err);
+                                console.error('Lỗi giải mã dữ liệu:', err);
                             }
                         }
                     }
@@ -772,50 +766,41 @@
                     setSyncIndicator('synced', `Phòng mới sẵn sàng (${roomId})`);
                 }
             }, (error) => {
-                console.warn('Firestore chưa mở quyền hoặc chưa tạo:', error.code || error.message);
-                setSyncIndicator('error', 'Lưu tạm trên máy (Hãy mở Rules Firestore)');
+                console.error('Lỗi Realtime Database:', error);
+                setSyncIndicator('error', 'Chưa mở quyền Realtime DB (Bật Test Mode)');
             });
         }
 
-        // Ghi dữ liệu lên Firestore (có debounce 600ms để gõ mượt)
+        // Ghi dữ liệu lên Realtime Database (debounce 500ms)
         window.pushStateToCloud = function () {
             updateRoomBadge();
             const roomId = getRoomId();
             const payloadStr = JSON.stringify(window.state);
 
-            // Lưu dự phòng ngay trên trình duyệt
             try {
                 localStorage.setItem(`easup_steam_${roomId}`, payloadStr);
             } catch (_) {}
 
-            if (!cloudReady) return;
-
-            setSyncIndicator('syncing', 'Đang đồng bộ lên đám mây...');
+            setSyncIndicator('syncing', 'Đang lưu trực tuyến...');
             if (saveDebounceTimer) clearTimeout(saveDebounceTimer);
 
             saveDebounceTimer = setTimeout(async () => {
                 try {
-                    if (payloadStr.length > 900000) {
-                        window.showToast('Dữ liệu (kèm ảnh pH) quá lớn (>900KB), hãy chọn ảnh nhẹ hơn để đồng bộ!', 'error');
-                        setSyncIndicator('error', 'Vượt dung lượng 1MB');
-                        return;
-                    }
                     lastRemoteJson = payloadStr;
-                    const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'steam_profiles', roomId);
-                    await setDoc(docRef, {
+                    const roomRef = ref(db, `easup_steam_trio/${roomId}`);
+                    await set(roomRef, {
                         roomId: roomId,
                         className: window.state.general.className || '',
                         group: window.state.general.group || 'Nhóm 1',
                         payload: payloadStr,
-                        updatedAt: new Date().toISOString(),
-                        updatedBy: currentUserId
+                        updatedAt: new Date().toISOString()
                     });
                     setSyncIndicator('synced', `Đã đồng bộ (${roomId})`);
                 } catch (err) {
-                    console.warn('Lỗi lưu Firestore:', err.code || err.message);
-                    setSyncIndicator('error', 'Chưa lưu đám mây (Kiểm tra Firestore Rules)');
+                    console.error('Lỗi ghi Realtime Database:', err);
+                    setSyncIndicator('error', 'Lỗi ghi (Kiểm tra Rules Realtime DB)');
                 }
-            }, 600);
+            }, 500);
         };
 
         window.switchCloudRoom = function () {
@@ -834,22 +819,8 @@
             subscribeToCurrentRoom();
         };
 
-        // Tự động thử đăng nhập ẩn danh; nếu dự án chưa bật Auth thì vẫn kết nối thẳng Firestore
-        async function initFirebaseSync() {
-            try {
-                const cred = await signInAnonymously(auth);
-                if (cred && cred.user) {
-                    currentUserId = cred.user.uid;
-                }
-            } catch (err) {
-                // Bỏ qua lỗi auth/configuration-not-found để kết nối thẳng Firestore
-                currentUserId = 'public_client_' + Math.random().toString(36).slice(2, 8);
-            }
-            cloudReady = true;
-            subscribeToCurrentRoom();
-        }
-
-        initFirebaseSync();
+        // Khởi chạy lắng nghe ngay khi tải trang
+        subscribeToCurrentRoom();
     </script>
 
     <!-- Main Application Logic -->
